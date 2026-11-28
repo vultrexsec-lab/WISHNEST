@@ -312,31 +312,43 @@ export default function SataraSurveyPage() {
       </section>
 
       <section className="ss-wrap ss-brief">
-        <p className="ss-eyebrow">In brief</p>
+        <p className="ss-eyebrow">Project brief</p>
         <h2>Green Valley Satara</h2>
-        <p className="ss-brief-lead">
-          Proposed <strong>330-acre</strong> hill township in Satara, Maharashtra — nature, sport,
-          wellness and privacy in one gated destination.
+        <p>
+          A proposed <strong>330-acre</strong> hill township in Satara, Maharashtra, for clients
+          seeking nature, sport, wellness, privacy and community.
         </p>
-        <ul className="ss-brief-points">
+        <h3>Phase 1 — anchor development</h3>
+        <ul>
           <li>
-            <strong>Phase 1:</strong> ~186-acre golf estate · 100-acre championship-standard course
+            <strong>186-acre</strong> golf estate with a <strong>100-acre</strong> championship-standard
+            course
           </li>
           <li>
-            <strong>Villas:</strong> ~65 acres · about 100 luxury villas for sale
+            <strong>65 acres</strong> of villas · <strong>100</strong> luxury villas intended for sale
           </li>
           <li>
-            <strong>Resort:</strong> ~18 acres · ~120-key hotel retained by the project
+            <strong>18 acres</strong> resort &amp; wellness · <strong>120-key</strong> hotel retained by
+            the project
           </li>
-          <li>International brand envisaged for resort, villas and golf · heliport subject to approvals</li>
+          <li>International hospitality brand envisaged for resort, villas and golf operations</li>
+          <li>Heliport planned, subject to statutory permissions</li>
         </ul>
-        <p className="ss-brief-note">
-          Managed ownership intended for a branded rental pool. Returns, if any, depend on
-          occupancy and costs — <strong>not guaranteed</strong>.
+        <h3>Managed ownership</h3>
+        <p>
+          Villas intended for a branded rental pool, with about <strong>20</strong> complimentary
+          owner-use days and operator discounts. Target annual ROI around <strong>6%</strong> after
+          operating expenses — subject to performance; <strong>not guaranteed</strong>.
+        </p>
+        <h3>Wider vision</h3>
+        <p>
+          Future phases may include senior living, Mall Road (dining / retail / culture), an AI and
+          skills campus, healthcare and farm-to-table living — refined with market demand, including
+          this survey.
         </p>
         <p className="ss-disclaimer">
-          Concept-stage research only. Not a prospectus, offer or invitation to invest. Brand names
-          in the form are preference signals, not confirmed appointments.
+          Concept-stage research only. Plans, operator appointments, events, trust arrangements and
+          delivery remain subject to approvals and agreements.
         </p>
         <a className="ss-btn ss-btn-inline" href="#survey">
           Continue to the survey
