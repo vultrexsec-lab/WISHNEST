@@ -258,22 +258,25 @@ export default function SataraSurveyPage() {
         <img src="/surveys/satara-hero.png" alt="" className="ss-hero-img" />
         <div className="ss-hero-shade" />
         <div className="ss-wrap ss-hero-copy">
-          <p className="ss-eyebrow">WishNest.info · Exclusive realtor survey</p>
+          <p className="ss-eyebrow">WishNest.info · Partner research</p>
           <h1>Satara Golf &amp; Lifestyle Estate</h1>
           <p className="ss-lede">
-            Green Valley Satara — championship golf and branded villa destination. Concept-stage
-            research for professional partners.
+            Green Valley Satara — a proposed championship-golf and branded villa destination in the
+            Satara hills. We want the view of professionals who already sell luxury living.
           </p>
           <a className="ss-btn" href="#survey">
-            Participate in the survey
+            Share your view · 2–3 min
           </a>
-          <p className="ss-illust">Illustrative concept</p>
+          <p className="ss-illust">Illustrative concept · not a sales offer</p>
         </div>
       </header>
 
       <section className="ss-wrap ss-video-block">
-        <p className="ss-eyebrow">Site context</p>
-        <h2>The landscape</h2>
+        <p className="ss-eyebrow">The place</p>
+        <h2>See the landscape first</h2>
+        <p className="ss-muted ss-lead">
+          A short aerial of the Satara hills and water — orientation only, not a project boundary.
+        </p>
         <video
           className="ss-video"
           controls
@@ -283,51 +286,61 @@ export default function SataraSurveyPage() {
         >
           <source src="/surveys/satara-aerial.mp4" type="video/mp4" />
         </video>
-        <p className="ss-muted">
-          Aerial context of the Satara hills and water — for orientation only; not a project
-          boundary claim.
-        </p>
+      </section>
+
+      <section className="ss-wrap ss-gallery">
+        <p className="ss-eyebrow">Mood</p>
+        <h2>What this could feel like</h2>
+        <div className="ss-gallery-grid">
+          <figure className="ss-gallery-item">
+            <img
+              src="/surveys/satara-mood-hills.jpg"
+              alt="Hill terrain and open sky — nature-first living"
+              loading="lazy"
+            />
+            <figcaption>Hills, space, quiet — the base asset</figcaption>
+          </figure>
+          <figure className="ss-gallery-item">
+            <img
+              src="/surveys/satara-mood-villa.jpg"
+              alt="Contemporary villa architecture in a landscape setting"
+              loading="lazy"
+            />
+            <figcaption>Branded villa living — illustrative mood</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section className="ss-wrap ss-brief">
-        <p className="ss-eyebrow">Project brief</p>
+        <p className="ss-eyebrow">In brief</p>
         <h2>Green Valley Satara</h2>
-        <p>
-          A proposed <strong>330-acre</strong> hill township in Satara, Maharashtra, for clients
-          seeking nature, sport, wellness, privacy and community.
+        <p className="ss-brief-lead">
+          Proposed <strong>330-acre</strong> hill township in Satara, Maharashtra — nature, sport,
+          wellness and privacy in one gated destination.
         </p>
-        <h3>Phase 1 — anchor development</h3>
-        <ul>
+        <ul className="ss-brief-points">
           <li>
-            <strong>186-acre</strong> golf estate with a <strong>100-acre</strong> championship-standard
-            course
+            <strong>Phase 1:</strong> ~186-acre golf estate · 100-acre championship-standard course
           </li>
           <li>
-            <strong>65 acres</strong> of villas · <strong>100</strong> luxury villas intended for sale
+            <strong>Villas:</strong> ~65 acres · about 100 luxury villas for sale
           </li>
           <li>
-            <strong>18 acres</strong> resort &amp; wellness · <strong>120-key</strong> hotel retained by
-            the project
+            <strong>Resort:</strong> ~18 acres · ~120-key hotel retained by the project
           </li>
-          <li>International hospitality brand envisaged for resort, villas and golf operations</li>
-          <li>Heliport planned, subject to statutory permissions</li>
+          <li>International brand envisaged for resort, villas and golf · heliport subject to approvals</li>
         </ul>
-        <h3>Managed ownership</h3>
-        <p>
-          Villas intended for a branded rental pool, with about <strong>20</strong> complimentary
-          owner-use days and operator discounts. Target annual ROI around <strong>6%</strong> after
-          operating expenses — subject to performance; <strong>not guaranteed</strong>.
-        </p>
-        <h3>Wider vision</h3>
-        <p>
-          Future phases may include senior living, Mall Road (dining / retail / culture), an AI and
-          skills campus, healthcare and farm-to-table living — refined with market demand, including
-          this survey.
+        <p className="ss-brief-note">
+          Managed ownership intended for a branded rental pool. Returns, if any, depend on
+          occupancy and costs — <strong>not guaranteed</strong>.
         </p>
         <p className="ss-disclaimer">
-          Concept-stage research only. Plans, operator appointments, events, trust arrangements and
-          delivery remain subject to approvals and agreements.
+          Concept-stage research only. Not a prospectus, offer or invitation to invest. Brand names
+          in the form are preference signals, not confirmed appointments.
         </p>
+        <a className="ss-btn ss-btn-inline" href="#survey">
+          Continue to the survey
+        </a>
       </section>
 
       <section className="ss-wrap" id="survey">
@@ -354,8 +367,7 @@ export default function SataraSurveyPage() {
                 research only — not an offer to sell property.
               </p>
               <p className="ss-muted">
-                Tick one per row unless the question says otherwise. You can move between sections
-                before submitting on the Contact step.
+                Short answers only. Move between steps anytime — submit on Contact.
               </p>
               <button type="button" className="ss-btn" onClick={() => setStep(1)}>
                 Start questionnaire
@@ -830,5 +842,22 @@ const SS_CSS = `
 .ss-thanks h1{font-family:Georgia,serif;font-weight:400}
 .ss-footer{border-top:1px solid var(--line);padding:24px 0;font-size:.85rem;color:var(--muted)}
 .ss-footer a{color:var(--green)}
-@media(max-width:640px){.ss-hero{min-height:360px}}
+.ss-lead{margin:0 0 1rem;max-width:42ch}
+.ss-gallery{padding:8px 20px 40px}
+.ss-gallery h2,.ss-video-block h2{font-family:Georgia,serif;font-weight:400;font-size:1.55rem;margin:0 0 .75rem}
+.ss-gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ss-gallery-item{margin:0;border-radius:12px;overflow:hidden;background:#111;border:1px solid var(--line)}
+.ss-gallery-item img{display:block;width:100%;height:220px;object-fit:cover}
+.ss-gallery-item figcaption{font-size:.8rem;color:var(--muted);padding:10px 12px;background:#fff}
+.ss-brief-lead{font-size:1.05rem;max-width:48ch}
+.ss-brief-points{padding-left:1.15rem;margin:1rem 0;max-width:48ch}
+.ss-brief-points li{margin-bottom:.55rem}
+.ss-brief-note{font-size:.92rem;color:var(--muted);max-width:48ch}
+.ss-btn-inline{display:inline-block;margin-top:1.25rem}
+.ss-illust{font-size:.78rem;opacity:.75;margin-top:.75rem}
+@media(max-width:640px){
+  .ss-hero{min-height:360px}
+  .ss-gallery-grid{grid-template-columns:1fr}
+  .ss-gallery-item img{height:200px}
+}
 `;
