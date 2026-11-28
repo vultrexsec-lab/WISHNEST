@@ -4,7 +4,7 @@
  */
 import { FormEvent, useMemo, useState } from "react";
 
-const API_BASE = ((import.meta.env.VITE_API_BASE_URL as string) || (import.meta.env.VITE_API_URL as string) || "").replace(/\/$/, "");
+const API_BASE = (import.meta.env.VITE_API_URL as string) || "";
 
 function api(path: string) {
   return API_BASE ? `${API_BASE}${path}` : path;
@@ -26,8 +26,6 @@ const DRIVERS = [
 ];
 
 const OPERATORS = [
-  "ITC",
-  "TAJ",
   "Four Seasons",
   "Aman",
   "Six Senses",
@@ -153,68 +151,20 @@ export default function SataraSurveyPage() {
       return;
     }
     setBusy(true);
-    const payload = {
-      ...contact,
-      answers: a,
-      source: "satara-survey",
-    };
     try {
-      // 1) Dedicated survey table (when Render has latest routes)
-      let reference: string | null = null;
-      try {
-        const res = await fetch(api("/api/surveys/satara-survey/submit"), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && (data.reference || data.ok)) {
-          reference = data.reference || "OK";
-        }
-      } catch {
-        /* continue to dual-write */
-      }
-
-      // 2) Always dual-write into hospitality submissions so CRM list shows it
-      //    (works on current live backend without waiting for survey router deploy)
-      try {
-        const fd = new FormData();
-        fd.append("property_name", "Green Valley Satara — Survey response");
-        fd.append("project_stage", "existing");
-        fd.append("property_type", "survey");
-        fd.append("contact_name", contact.contact_name || contact.email || contact.phone || "Survey respondent");
-        fd.append("email", contact.email || `${(contact.phone || "unknown").replace(/\D/g, "") || "unknown"}@satara-survey.local`);
-        fd.append("phone", contact.phone || "");
-        fd.append("company_name", contact.company || "");
-        fd.append("contact_role", contact.designation || "");
-        fd.append("location", contact.city || "Satara / Maharashtra");
-        fd.append(
-          "project_details",
-          JSON.stringify({ answers: a, contact, channel: "satara-survey" }, null, 2).slice(0, 8000),
-        );
-        fd.append("review_focus", "Satara realtor / partner survey");
-        fd.append("consent_contact", contact.consent_contact ? "true" : "true");
-        fd.append("consent_materials", "true");
-        fd.append("source", "satara-survey");
-        const sub = await fetch(api("/api/submissions"), { method: "POST", body: fd });
-        const subData = await sub.json().catch(() => ({}));
-        if (sub.ok && subData.reference) {
-          reference = reference || subData.reference;
-        } else if (!reference && !sub.ok) {
-          const msg =
-            typeof subData.detail === "string"
-              ? subData.detail
-              : Array.isArray(subData.detail)
-                ? subData.detail.map((d: { msg?: string }) => d.msg || "").join(", ")
-                : subData.message || "Submit failed";
-          throw new Error(msg);
-        }
-      } catch (ex) {
-        if (!reference) throw ex;
-      }
-
-      if (!reference) throw new Error("Could not save response. Please try again.");
-      setDone(reference);
+      const res = await fetch(api("/api/surveys/satara-survey/submit"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...contact,
+          answers: a,
+          source: "satara-survey",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || data.message || "Submit failed");
+      setDone(data.reference || "OK");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (ex: unknown) {
       setErr(ex instanceof Error ? ex.message : "Could not submit");
     } finally {
@@ -227,17 +177,25 @@ export default function SataraSurveyPage() {
     [],
   );
 
+  const progressPct = Math.round(((step + 1) / steps.length) * 100);
+
   if (done) {
     return (
       <div className="ss-root">
         <style>{SS_CSS}</style>
         <div className="ss-wrap ss-thanks">
           <p className="ss-eyebrow">WishNest · Private channel research</p>
-          <h1>Thank you</h1>
-          <p>
-            Your response is recorded for market research. Reference{" "}
-            <strong>{done}</strong>.
+          <h1>Thank you — response recorded</h1>
+          <p className="ss-lede-dark">
+            Your professional view is with the research team. Reference{" "}
+            <strong className="ss-ref">{done}</strong>.
           </p>
+          <div className="ss-value-card">
+            <p>
+              Insights from this survey help shape Phase 1 villa mix, pricing bands and partner
+              outreach. Your name is not published with the aggregate findings.
+            </p>
+          </div>
           <p className="ss-muted">
             Any underwriting or sales commitment requires separate due diligence and written
             agreement. Brand names in the questionnaire are illustrative preferences only.
@@ -255,28 +213,67 @@ export default function SataraSurveyPage() {
       <style>{SS_CSS}</style>
 
       <header className="ss-hero">
+        <video
+          className="ss-hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/surveys/satara-hero.png"
+          aria-hidden
+        >
+          <source src="/surveys/satara-aerial.mp4" type="video/mp4" />
+        </video>
         <img src="/surveys/satara-hero.png" alt="" className="ss-hero-img" />
         <div className="ss-hero-shade" />
         <div className="ss-wrap ss-hero-copy">
-          <p className="ss-eyebrow">WishNest.info · Partner research</p>
+          <p className="ss-eyebrow">WishNest.info · Exclusive realtor survey</p>
           <h1>Satara Golf &amp; Lifestyle Estate</h1>
           <p className="ss-lede">
-            Green Valley Satara — a proposed championship-golf and branded villa destination in the
-            Satara hills. We want the view of professionals who already sell luxury living.
+            Green Valley Satara — championship golf and branded villa destination. Concept-stage
+            research for professional partners.
           </p>
-          <a className="ss-btn" href="#survey">
-            Share your view · 2–3 min
+          <div className="ss-meta">
+            <span>~8–10 minutes</span>
+            <span>Confidential</span>
+            <span>Shapes Phase 1 pricing &amp; mix</span>
+          </div>
+          <a className="ss-btn ss-btn-lg" href="#survey">
+            Participate in the survey
           </a>
-          <p className="ss-illust">Illustrative concept · not a sales offer</p>
+          <p className="ss-illust">Illustrative concept — not a sales offer</p>
         </div>
       </header>
 
+      <section className="ss-value-strip">
+        <div className="ss-wrap ss-value-grid">
+          <div>
+            <h3>Why this survey</h3>
+            <p>
+              Your view on price, brand preference and rental-pool terms is summarised for the
+              development team — not published with your name.
+            </p>
+          </div>
+          <div>
+            <h3>Who should respond</h3>
+            <p>
+              Licensed realtors and channel partners active in luxury, second-home or hospitality
+              inventory in Maharashtra and beyond.
+            </p>
+          </div>
+          <div>
+            <h3>What happens next</h3>
+            <p>
+              Complete four short sections. On submit you receive a reference code. WishNest may
+              follow up only if you consent.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="ss-wrap ss-video-block">
-        <p className="ss-eyebrow">The place</p>
-        <h2>See the landscape first</h2>
-        <p className="ss-muted ss-lead">
-          A short aerial of the Satara hills and water — orientation only, not a project boundary.
-        </p>
+        <p className="ss-eyebrow">Site context</p>
+        <h2>The landscape</h2>
         <video
           className="ss-video"
           controls
@@ -286,29 +283,10 @@ export default function SataraSurveyPage() {
         >
           <source src="/surveys/satara-aerial.mp4" type="video/mp4" />
         </video>
-      </section>
-
-      <section className="ss-wrap ss-gallery">
-        <p className="ss-eyebrow">Mood</p>
-        <h2>What this could feel like</h2>
-        <div className="ss-gallery-grid">
-          <figure className="ss-gallery-item">
-            <img
-              src="/surveys/satara-mood-hills.jpg"
-              alt="Hill terrain and open sky — nature-first living"
-              loading="lazy"
-            />
-            <figcaption>Hills, space, quiet — the base asset</figcaption>
-          </figure>
-          <figure className="ss-gallery-item">
-            <img
-              src="/surveys/satara-mood-villa.jpg"
-              alt="Contemporary villa architecture in a landscape setting"
-              loading="lazy"
-            />
-            <figcaption>Branded villa living — illustrative mood</figcaption>
-          </figure>
-        </div>
+        <p className="ss-muted">
+          Aerial context of the Satara hills and water — for orientation only; not a project
+          boundary claim.
+        </p>
       </section>
 
       <section className="ss-wrap ss-brief">
@@ -350,14 +328,20 @@ export default function SataraSurveyPage() {
           Concept-stage research only. Plans, operator appointments, events, trust arrangements and
           delivery remain subject to approvals and agreements.
         </p>
-        <a className="ss-btn ss-btn-inline" href="#survey">
-          Continue to the survey
-        </a>
       </section>
 
-      <section className="ss-wrap" id="survey">
+      <section className="ss-wrap ss-survey-sec" id="survey">
         <p className="ss-eyebrow">Agent questionnaire</p>
         <h2>Your professional view</h2>
+        <p className="ss-survey-intro">
+          Four sections · about 8–10 minutes · you can move back before final submit.
+        </p>
+        <div className="ss-progress" aria-hidden>
+          <div className="ss-progress-bar" style={{ width: `${progressPct}%` }} />
+        </div>
+        <p className="ss-progress-label">
+          Step {step + 1} of {steps.length} · {steps[step]}
+        </p>
         <div className="ss-steps">
           {steps.map((label, i) => (
             <button
@@ -379,9 +363,10 @@ export default function SataraSurveyPage() {
                 research only — not an offer to sell property.
               </p>
               <p className="ss-muted">
-                Short answers only. Move between steps anytime — submit on Contact.
+                Tick one per row unless the question says otherwise. You can move between sections
+                before submitting on the Contact step.
               </p>
-              <button type="button" className="ss-btn" onClick={() => setStep(1)}>
+              <button type="button" className="ss-btn ss-btn-lg" onClick={() => setStep(1)}>
                 Start questionnaire
               </button>
             </div>
@@ -779,7 +764,7 @@ export default function SataraSurveyPage() {
                 <button type="button" className="ss-btn ghost" onClick={() => setStep(2)}>
                   Back
                 </button>
-                <button type="submit" className="ss-btn" disabled={busy}>
+                <button type="submit" className="ss-btn ss-btn-lg" disabled={busy}>
                   {busy ? "Submitting…" : "Submit survey"}
                 </button>
               </div>
@@ -798,6 +783,18 @@ export default function SataraSurveyPage() {
           <a href="https://www.wishnest.info/">wishnest.info</a>
         </div>
       </footer>
+
+      {step > 0 && step < 3 && (
+        <div className="ss-sticky">
+          <button
+            type="button"
+            className="ss-btn"
+            onClick={() => setStep((s) => Math.min(3, s + 1))}
+          >
+            Continue · Step {step + 2} of 4
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -812,64 +809,79 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 const SS_CSS = `
-.ss-root{--ink:#1a2420;--muted:#5a6b62;--line:#d5ddd6;--paper:#f6f4ee;--green:#1c3d32;--accent:#c4a574;margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);min-height:100vh}
+.ss-root{--ink:#1a2420;--muted:#5a6b62;--line:#d5ddd6;--paper:#f6f4ee;--green:#1c3d32;--accent:#c4a574;margin:0;font:16px/1.55 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);min-height:100vh}
 .ss-wrap{max-width:920px;margin:0 auto;padding:0 20px}
 .ss-eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 .5rem}
-.ss-hero{position:relative;min-height:420px;display:flex;align-items:flex-end;color:#f7f5ef}
-.ss-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ss-hero-shade{position:absolute;inset:0;background:linear-gradient(to top,#0d1a14f2 10%,#0d1a1488 55%,#0d1a1433)}
-.ss-hero-copy{position:relative;padding:48px 20px 40px;z-index:1}
-.ss-hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.8rem,4vw,2.8rem);margin:0 0 .75rem;max-width:18ch}
-.ss-lede{max-width:36rem;margin:0 0 1.25rem;opacity:.95}
-.ss-illust{font-size:.8rem;opacity:.7;margin-top:12px}
-.ss-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:8px;border:0;background:#e8d4a8;color:#1a2420;font-weight:650;font:inherit;cursor:pointer;text-decoration:none}
-.ss-btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.ss-btn:disabled{opacity:.6;cursor:wait}
+.ss-hero{position:relative;min-height:480px;display:flex;align-items:flex-end;color:#f7f5ef;overflow:hidden}
+.ss-hero-video,.ss-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ss-hero-video{z-index:0}
+.ss-hero-img{z-index:0;opacity:0}
+.ss-hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,#0d1a14f5 8%,#0d1a14aa 48%,#0d1a1444 100%)}
+.ss-hero-copy{position:relative;padding:56px 20px 44px;z-index:2}
+.ss-hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(1.85rem,4.2vw,2.9rem);margin:0 0 .75rem;max-width:18ch;line-height:1.15}
+.ss-lede{max-width:36rem;margin:0 0 1rem;opacity:.95;font-size:1.05rem}
+.ss-lede-dark{max-width:36rem;margin:0 0 1.25rem;font-size:1.05rem}
+.ss-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.35rem}
+.ss-meta span{font-size:.78rem;letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:1px solid rgba(232,212,168,.45);background:rgba(13,26,20,.35);color:#f0e6d0}
+.ss-illust{font-size:.8rem;opacity:.72;margin-top:14px}
+.ss-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:8px;border:0;background:#e8d4a8;color:#1a2420;font-weight:650;font:inherit;cursor:pointer;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.ss-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.ss-btn-lg{padding:14px 24px;font-size:1.02rem}
+.ss-btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.ss-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.ss-value-strip{background:#fff;border-bottom:1px solid var(--line);padding:36px 0}
+.ss-value-grid{display:grid;gap:24px}
+@media(min-width:720px){.ss-value-grid{grid-template-columns:repeat(3,1fr);gap:28px}}
+.ss-value-grid h3{font-family:Georgia,serif;font-weight:400;font-size:1.15rem;margin:0 0 .4rem;color:var(--green)}
+.ss-value-grid p{margin:0;font-size:.92rem;color:var(--muted);line-height:1.5}
+.ss-value-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 1.25rem;max-width:36rem}
+.ss-value-card p{margin:0;color:var(--muted)}
+.ss-ref{font-family:ui-monospace,monospace;color:var(--green)}
 .ss-video-block{padding:48px 20px 24px}
-.ss-video{width:100%;border-radius:10px;background:#111;max-height:420px}
-.ss-brief{padding:24px 20px 40px}
+.ss-video-block h2{font-family:Georgia,serif;font-weight:400;margin:.25rem 0 1rem}
+.ss-video{width:100%;border-radius:12px;background:#111;max-height:420px;box-shadow:0 12px 40px rgba(28,61,50,.12)}
+.ss-brief{padding:24px 20px 48px}
 .ss-brief h2,.ss-brief h3{font-family:Georgia,serif;font-weight:400}
 .ss-brief ul{padding-left:1.2rem}
 .ss-disclaimer{font-size:.88rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;margin-top:1.5rem}
-.ss-steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
-.ss-step{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:999px;font-size:.85rem;cursor:pointer}
+.ss-survey-sec{padding-bottom:100px}
+.ss-survey-intro{color:var(--muted);margin:0 0 1rem;font-size:.95rem}
+.ss-progress{height:4px;background:var(--line);border-radius:999px;overflow:hidden;margin:0 0 8px}
+.ss-progress-bar{height:100%;background:linear-gradient(90deg,var(--green),var(--accent));border-radius:999px;transition:width .25s ease}
+.ss-progress-label{font-size:.82rem;color:var(--muted);margin:0 0 12px;font-weight:600}
+.ss-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.ss-step{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font-size:.85rem;cursor:pointer;transition:background .15s,border-color .15s}
 .ss-step.active{background:var(--green);color:#fff;border-color:var(--green)}
-.ss-step.done{border-color:var(--accent)}
-.ss-form{padding-bottom:64px}
-.ss-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
-.ss-field{margin-bottom:1.35rem}
-.ss-label{font-weight:650;margin:0 0 .5rem}
+.ss-step.done{border-color:var(--accent);background:#faf6ee}
+.ss-form{padding-bottom:32px}
+.ss-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 24px;box-shadow:0 8px 28px rgba(26,36,32,.04)}
+.ss-field{margin-bottom:1.4rem}
+.ss-label{font-weight:650;margin:0 0 .55rem}
 .ss-opts{display:flex;flex-wrap:wrap;gap:8px}
-.ss-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.88rem;cursor:pointer;background:#fafaf7}
+.ss-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:.88rem;cursor:pointer;background:#fafaf7;min-height:40px;transition:border-color .15s,background .15s}
 .ss-chip.on,.ss-chip:has(input:checked){border-color:var(--green);background:#e8f0eb}
 .ss-chip input{accent-color:var(--green)}
-.ss-input,.ss-ta{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
-.ss-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ss-input,.ss-ta{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;box-sizing:border-box}
+.ss-input:focus,.ss-ta:focus{outline:2px solid rgba(28,61,50,.25);border-color:var(--green)}
+.ss-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .ss-table .ss-tr{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .ss-table .ss-tr>span{display:block;font-weight:600;margin-bottom:6px}
 .ss-consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0}
 .ss-err{color:#a32e20;font-size:.9rem}
 .ss-muted{color:var(--muted);font-size:.9rem}
-.ss-thanks{padding:80px 20px;text-align:left}
-.ss-thanks h1{font-family:Georgia,serif;font-weight:400}
-.ss-footer{border-top:1px solid var(--line);padding:24px 0;font-size:.85rem;color:var(--muted)}
+.ss-thanks{padding:88px 20px 64px;text-align:left}
+.ss-thanks h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 .75rem}
+.ss-footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:var(--muted)}
 .ss-footer a{color:var(--green)}
-.ss-lead{margin:0 0 1rem;max-width:42ch}
-.ss-gallery{padding:8px 20px 40px}
-.ss-gallery h2,.ss-video-block h2{font-family:Georgia,serif;font-weight:400;font-size:1.55rem;margin:0 0 .75rem}
-.ss-gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ss-gallery-item{margin:0;border-radius:12px;overflow:hidden;background:#111;border:1px solid var(--line)}
-.ss-gallery-item img{display:block;width:100%;height:220px;object-fit:cover}
-.ss-gallery-item figcaption{font-size:.8rem;color:var(--muted);padding:10px 12px;background:#fff}
-.ss-brief-lead{font-size:1.05rem;max-width:48ch}
-.ss-brief-points{padding-left:1.15rem;margin:1rem 0;max-width:48ch}
-.ss-brief-points li{margin-bottom:.55rem}
-.ss-brief-note{font-size:.92rem;color:var(--muted);max-width:48ch}
-.ss-btn-inline{display:inline-block;margin-top:1.25rem}
-.ss-illust{font-size:.78rem;opacity:.75;margin-top:.75rem}
-@media(max-width:640px){
-  .ss-hero{min-height:360px}
-  .ss-gallery-grid{grid-template-columns:1fr}
-  .ss-gallery-item img{height:200px}
+.ss-sticky{display:none;position:fixed;bottom:0;left:0;right:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(246,244,238,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:40;justify-content:center}
+@media(max-width:720px){
+  .ss-hero{min-height:420px}
+  .ss-sticky{display:flex}
+  .ss-survey-sec{padding-bottom:120px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ss-hero-video{display:none}
+  .ss-hero-img{opacity:1}
+  .ss-btn{transition:none}
 }
 `;
