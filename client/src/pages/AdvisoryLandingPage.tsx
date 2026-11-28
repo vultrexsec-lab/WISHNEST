@@ -120,16 +120,17 @@ export function AdvisoryLandingPage(): JSX.Element {
             aria-label="ArrowX campaign pages"
           >
             {[
-              { slug: "land", label: "Land potential" },
-              { slug: "hospitality", label: "Hospitality" },
-              { slug: "reimagined", label: "Reimagined™" },
-              { slug: "second-homes", label: "Second homes" },
-              { slug: "architecture", label: "Architecture" },
-              { slug: "design-value", label: "Design value" },
+              { href: "/advisory/land", label: "Land potential", topic: "land" },
+              { href: "/advisory/hospitality", label: "Hospitality", topic: "hospitality" },
+              { href: "/advisory/reimagined", label: "Reimagined™", topic: "reimagined" },
+              { href: "/advisory/second-homes", label: "Second homes", topic: "second-homes" },
+              { href: "/advisory/architecture", label: "Architecture", topic: "architecture" },
+              { href: "/advisory/design-value", label: "Design value", topic: "design-value" },
+              { href: "/satara-survey", label: "Satara survey", topic: "satara" },
             ].map((t) => {
-              const active = campaign.topic === t.slug;
+              const active = campaign.topic === t.topic;
               return (
-                <Link key={t.slug} href={`/advisory/${t.slug}`}>
+                <Link key={t.href} href={t.href}>
                   <a
                     className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium transition xl:px-3 ${
                       active
@@ -159,16 +160,17 @@ export function AdvisoryLandingPage(): JSX.Element {
         aria-label="ArrowX campaign pages"
       >
         {[
-          { slug: "land", label: "Land" },
-          { slug: "hospitality", label: "Hospitality" },
-          { slug: "reimagined", label: "Reimagined" },
-          { slug: "second-homes", label: "Second homes" },
-          { slug: "architecture", label: "Architecture" },
-          { slug: "design-value", label: "Design value" },
+          { href: "/advisory/land", label: "Land", topic: "land" },
+          { href: "/advisory/hospitality", label: "Hospitality", topic: "hospitality" },
+          { href: "/advisory/reimagined", label: "Reimagined", topic: "reimagined" },
+          { href: "/advisory/second-homes", label: "Second homes", topic: "second-homes" },
+          { href: "/advisory/architecture", label: "Architecture", topic: "architecture" },
+          { href: "/advisory/design-value", label: "Design value", topic: "design-value" },
+          { href: "/satara-survey", label: "Satara", topic: "satara" },
         ].map((t) => {
-          const active = campaign.topic === t.slug;
+          const active = campaign.topic === t.topic;
           return (
-            <Link key={t.slug} href={`/advisory/${t.slug}`}>
+            <Link key={t.href} href={t.href}>
               <a
                 className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-medium ${
                   active ? "bg-[#2e4a3f] text-white" : "text-[#1e1e1e80]"
