@@ -127,6 +127,7 @@ export function AdvisoryLandingPage(): JSX.Element {
               { href: "/advisory/architecture", label: "Architecture", topic: "architecture" },
               { href: "/advisory/design-value", label: "Design value", topic: "design-value" },
               { href: "/satara-survey", label: "Satara survey", topic: "satara" },
+              { href: "/project", label: "Start a project", topic: "project" },
             ].map((t) => {
               const active = campaign.topic === t.topic;
               return (
@@ -167,6 +168,7 @@ export function AdvisoryLandingPage(): JSX.Element {
           { href: "/advisory/architecture", label: "Architecture", topic: "architecture" },
           { href: "/advisory/design-value", label: "Design value", topic: "design-value" },
           { href: "/satara-survey", label: "Satara", topic: "satara" },
+          { href: "/project", label: "Project", topic: "project" },
         ].map((t) => {
           const active = campaign.topic === t.topic;
           return (

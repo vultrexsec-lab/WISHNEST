@@ -105,6 +105,11 @@ async function downloadFile(submissionId: string, file: SubFile) {
 }
 
 export function SubmissionsAdminPage(): JSX.Element {
+  const isCrmEmbed =
+    typeof window !== "undefined" &&
+    (new URLSearchParams(window.location.search).get("crm") === "1" ||
+      window.self !== window.top);
+
   const [viewMode, setViewMode] = useState<"projects" | "surveys">("projects");
   const { isAdmin } = useAuth();
   const { toast } = useToast();
@@ -456,15 +461,19 @@ export function SubmissionsAdminPage(): JSX.Element {
       <header className="border-b border-white/10">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-4">
-            <Link href="/dashboard">
-              <a className="flex items-center gap-1.5 text-white/50 transition hover:text-white">
-                <ArrowLeft className="h-4 w-4" />
-                <span className="[font-family:'Inter',Helvetica] text-[11px] tracking-[1px]">
-                  DASHBOARD
-                </span>
-              </a>
-            </Link>
-            <div className="h-4 w-px bg-white/15" />
+            {!isCrmEmbed && (
+              <>
+                <Link href="/dashboard">
+                  <a className="flex items-center gap-1.5 text-white/50 transition hover:text-white">
+                    <ArrowLeft className="h-4 w-4" />
+                    <span className="[font-family:'Inter',Helvetica] text-[11px] tracking-[1px]">
+                      DASHBOARD
+                    </span>
+                  </a>
+                </Link>
+                <div className="h-4 w-px bg-white/15" />
+              </>
+            )}
             <div>
               <p className="[font-family:'Inter',Helvetica] text-[10px] font-medium tracking-[2px] text-amber-400/90">
                 CRM / INTAKE

@@ -198,22 +198,8 @@ export default function CrmPortalPage() {
         </div>
       </aside>
 
-      {/* Main */}
+      {/* Main — full module surface, no MODULE chrome / Open full page */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-white/10 bg-[#0a100e]/90 px-5 py-3 backdrop-blur">
-          <div>
-            <p className="text-[10px] font-semibold tracking-[2px] text-white/35">MODULE</p>
-            <h1 className="text-lg font-medium text-white">{current.label}</h1>
-          </div>
-          <a
-            href={current.href}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full border border-white/10 px-3 py-1.5 text-[10px] text-white/45 hover:text-white/80"
-          >
-            Open full page ↗
-          </a>
-        </header>
         <div className="relative min-h-0 flex-1 bg-[#0a0f0d]">
           <iframe
             key={frameSrc}
