@@ -4,7 +4,7 @@
  */
 import { FormEvent, useMemo, useState } from "react";
 
-const API_BASE = (import.meta.env.VITE_API_URL as string) || "";
+const API_BASE = ((import.meta.env.VITE_API_BASE_URL as string) || (import.meta.env.VITE_API_URL as string) || "").replace(/\/$/, "");
 
 function api(path: string) {
   return API_BASE ? `${API_BASE}${path}` : path;
@@ -26,6 +26,8 @@ const DRIVERS = [
 ];
 
 const OPERATORS = [
+  "ITC",
+  "TAJ",
   "Four Seasons",
   "Aman",
   "Six Senses",

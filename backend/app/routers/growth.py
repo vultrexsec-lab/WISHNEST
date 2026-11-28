@@ -2781,3 +2781,47 @@ def outreach_pipeline(
         if len(out) >= min(limit, 100):
             break
     return {"contacts": out, "total": len(out)}
+
+
+# ── Landing surveys alias (Satara etc.) — ensures public submit works even if
+# surveys router import path differs on some deploys.
+@router.post("/api/surveys/{slug}/submit")
+def landing_survey_submit_alias(
+    slug: str,
+    body: dict,
+    db: Session = Depends(get_db),
+):
+    """Public landing survey submit (e.g. satara-survey)."""
+    from app.models.survey_response import LandingSurveyResponse
+    import secrets
+    from datetime import datetime, timezone
+
+    slug = (slug or "").strip().lower()[:64]
+    if not slug:
+        raise HTTPException(400, "Invalid survey")
+    name = (body.get("contact_name") or "").strip()[:255] or None
+    email = (body.get("email") or "").strip()[:255] or None
+    phone = (body.get("phone") or "").strip()[:64] or None
+    if not (name or email or phone):
+        raise HTTPException(400, "Please provide name, email or phone")
+    day = datetime.now(timezone.utc).strftime("%Y%m%d")
+    ref = f"SV-{day}-{secrets.token_hex(3).upper()}"
+    row = LandingSurveyResponse(
+        id=uuid.uuid4(),
+        reference=ref,
+        survey_slug=slug,
+        contact_name=name,
+        designation=(body.get("designation") or "").strip()[:255] or None,
+        company=(body.get("company") or "").strip()[:255] or None,
+        email=email,
+        phone=phone,
+        city=(body.get("city") or "").strip()[:128] or None,
+        answers=body.get("answers") or {},
+        consent_contact=bool(body.get("consent_contact")),
+        status="received",
+        source=(body.get("source") or "website")[:64],
+    )
+    db.add(row)
+    db.commit()
+    db.refresh(row)
+    return {"ok": True, "reference": row.reference, "id": str(row.id)}
