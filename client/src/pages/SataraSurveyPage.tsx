@@ -220,6 +220,9 @@ export default function SataraSurveyPage() {
           loop
           playsInline
           poster="/surveys/satara-hero.png"
+          controlsList="nodownload noplaybackrate noremoteplayback"
+          disablePictureInPicture
+          onContextMenu={(e) => e.preventDefault()}
           aria-hidden
         >
           <source src="/surveys/satara-aerial.mp4" type="video/mp4" />
@@ -280,6 +283,9 @@ export default function SataraSurveyPage() {
           playsInline
           preload="metadata"
           poster="/surveys/satara-hero.png"
+          controlsList="nodownload noplaybackrate noremoteplayback"
+          disablePictureInPicture
+          onContextMenu={(e) => e.preventDefault()}
         >
           <source src="/surveys/satara-aerial.mp4" type="video/mp4" />
         </video>
@@ -839,7 +845,7 @@ const SS_CSS = `
 .ss-ref{font-family:ui-monospace,monospace;color:var(--green)}
 .ss-video-block{padding:48px 20px 24px}
 .ss-video-block h2{font-family:Georgia,serif;font-weight:400;margin:.25rem 0 1rem}
-.ss-video{width:100%;border-radius:12px;background:#111;max-height:420px;box-shadow:0 12px 40px rgba(28,61,50,.12)}
+.ss-video{width:100%;border-radius:12px;background:#111;max-height:420px;box-shadow:0 12px 40px rgba(28,61,50,.12);user-select:none;-webkit-user-select:none}.ss-hero-video,.ss-video::-webkit-media-controls-download-button{display:none}.ss-hero-video,.ss-video::-webkit-media-controls-enclosure{overflow:hidden}
 .ss-brief{padding:24px 20px 48px}
 .ss-brief h2,.ss-brief h3{font-family:Georgia,serif;font-weight:400}
 .ss-brief ul{padding-left:1.2rem}

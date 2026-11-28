@@ -105,6 +105,15 @@ export default function ArrowXDesignValuePage() {
             Discuss your project
           </button>
         </div>
+        <div className="ax-wrap ax-topics" aria-label="ArrowX pages">
+          <a href="/advisory/land">Land potential</a>
+          <a href="/advisory/hospitality">Hospitality</a>
+          <a href="/advisory/reimagined">Reimagined</a>
+          <a href="/advisory/second-homes">Second homes</a>
+          <a href="/advisory/architecture">Architecture</a>
+          <a href="/advisory/design-value" aria-current="page">Design value</a>
+          <a href="/satara-survey">Satara survey</a>
+        </div>
       </header>
 
       <main id="main">
@@ -509,7 +518,7 @@ const AX_CSS = `
 .ax-wrap{max-width:1160px;margin:auto;padding:0 24px}
 .ax-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .ax-brand{font-size:1.45rem;letter-spacing:.24em;font-weight:700;text-decoration:none}
-.ax-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.ax-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}.ax-topics{display:flex;flex-wrap:wrap;gap:6px 10px;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.08)}.ax-topics a{font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.55);text-decoration:none;padding:4px 8px;border-radius:999px}.ax-topics a:hover,.ax-topics a[aria-current="page"]{color:#e8d4a8;background:rgba(255,255,255,.06)}
 .ax-dark{background:var(--green);color:var(--paper)}
 .ax-dark .ax-eyebrow,.ax-dark .ax-accent{color:var(--gold)}
 .ax-hero{position:relative;isolation:isolate;padding:100px 0 90px;background:linear-gradient(90deg,#172820 5%,#172820ed 40%,#17282080)}
