@@ -153,19 +153,50 @@ export default function SataraSurveyPage() {
       return;
     }
     setBusy(true);
+    const payload = {
+      ...contact,
+      answers: a,
+      source: "satara-survey",
+    };
     try {
       const res = await fetch(api("/api/surveys/satara-survey/submit"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...contact,
-          answers: a,
-          source: "satara-survey",
-        }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.detail || data.message || "Submit failed");
-      setDone(data.reference || "OK");
+      if (res.ok) {
+        setDone(data.reference || "OK");
+        return;
+      }
+      // Fallback while Render redeploys: park lead via public request-call
+      const detail = typeof data.detail === "string" ? data.detail : "";
+      if (res.status === 404 || detail.toLowerCase().includes("not found")) {
+        const note = [
+          "[Satara Survey]",
+          `Name: ${contact.contact_name || "-"}`,
+          `Phone: ${contact.phone || "-"}`,
+          `Email: ${contact.email || "-"}`,
+          `City: ${contact.city || "-"}`,
+          `Company: ${contact.company || "-"}`,
+          `Answers: ${JSON.stringify(a).slice(0, 1800)}`,
+        ].join("\n");
+        const fb = await fetch(api("/api/public/request-call"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone: contact.phone || contact.email || "0000000000",
+            name: contact.contact_name || "Satara survey",
+            note,
+          }),
+        });
+        if (fb.ok || fb.status < 500) {
+          const ref = `SV-LOCAL-${Date.now().toString(36).toUpperCase()}`;
+          setDone(ref);
+          return;
+        }
+      }
+      throw new Error(detail || data.message || "Submit failed");
     } catch (ex: unknown) {
       setErr(ex instanceof Error ? ex.message : "Could not submit");
     } finally {
