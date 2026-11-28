@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
-from app.routers import approve, articles, auth, image_proxy, newsletter, research, vision, reimaging, submissions, growth, entities, listening, social
+from app.routers import approve, articles, auth, image_proxy, newsletter, research, vision, reimaging, submissions, growth, entities, listening, social, surveys
 from app.routers import use_engine as use_engine_router
 from app.routers import scheduler as scheduler_router
 from app.models import automation  # noqa: F401 ensures settings table metadata is loaded
@@ -500,7 +500,35 @@ def _sync_schema() -> None:
                 log.warning("USE table create skipped: %s", ue)
         conn.commit()
 
-        log.info("Schema sync: media_blobs + hospitality_submissions + newsletter interests present.")
+        
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS landing_survey_responses (
+                    id UUID PRIMARY KEY,
+                    reference VARCHAR(32) NOT NULL UNIQUE,
+                    survey_slug VARCHAR(64) NOT NULL,
+                    contact_name VARCHAR(255),
+                    designation VARCHAR(255),
+                    company VARCHAR(255),
+                    email VARCHAR(255),
+                    phone VARCHAR(64),
+                    city VARCHAR(128),
+                    answers JSONB NOT NULL DEFAULT '{}'::jsonb,
+                    consent_contact BOOLEAN NOT NULL DEFAULT false,
+                    status VARCHAR(64) NOT NULL DEFAULT 'received',
+                    source VARCHAR(64),
+                    notes TEXT,
+                    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+                    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                )
+            """))
+            conn.execute(text(
+                "CREATE INDEX IF NOT EXISTS ix_landing_survey_slug ON landing_survey_responses (survey_slug)"
+            ))
+            conn.execute(text(
+                "CREATE INDEX IF NOT EXISTS ix_landing_survey_email ON landing_survey_responses (email)"
+            ))
+
+            log.info("Schema sync: media_blobs + hospitality_submissions + landing_survey_responses present.")
 
     except Exception as exc:
         # Log but don't crash — the articles table may not exist yet on a
@@ -559,6 +587,7 @@ app.include_router(image_proxy.router)
 app.include_router(approve.router)
 app.include_router(newsletter.router)
 app.include_router(submissions.router)
+app.include_router(surveys.router)
 app.include_router(scheduler_router.router)
 app.include_router(vision.router)
 app.include_router(reimaging.router)

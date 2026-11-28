@@ -105,6 +105,7 @@ async function downloadFile(submissionId: string, file: SubFile) {
 }
 
 export function SubmissionsAdminPage(): JSX.Element {
+  const [viewMode, setViewMode] = useState<"projects" | "surveys">("projects");
   const { isAdmin } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -137,6 +138,21 @@ export function SubmissionsAdminPage(): JSX.Element {
 
   const [bulkTemplate, setBulkTemplate] = useState("follow_up");
   const [bulkRunning, setBulkRunning] = useState(false);
+
+  const { data: surveyPack, isLoading: surveyLoading } = useQuery({
+    queryKey: ["/api/surveys/responses", "satara-survey"],
+    queryFn: async () => {
+      const token = getStoredToken();
+      const res = await fetch(apiUrl("/api/surveys/responses?slug=satara-survey&limit=200"), {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        credentials: "include",
+      });
+      if (!res.ok) throw new Error("Failed to load survey responses");
+      return res.json() as Promise<{ items: Array<Record<string, unknown>>; count: number }>;
+    },
+    enabled: isAdmin && viewMode === "surveys",
+  });
+  const surveyRows = surveyPack?.items || [];
 
   if (!isAdmin) return <Redirect to="/login" />;
 
@@ -377,8 +393,24 @@ export function SubmissionsAdminPage(): JSX.Element {
                 CRM / INTAKE
               </p>
               <h1 className="[font-family:'Playfair_Display',Helvetica] text-[20px] font-normal text-white">
-                Project Submissions
+                {viewMode === "surveys" ? "Landing surveys" : "Project Submissions"}
               </h1>
+              <div className="mt-2 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("projects")}
+                  className={`rounded-full px-3 py-1 text-[11px] tracking-wide ${viewMode === "projects" ? "bg-amber-500/20 text-amber-200" : "bg-white/5 text-white/50"}`}
+                >
+                  Hospitality intake
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("surveys")}
+                  className={`rounded-full px-3 py-1 text-[11px] tracking-wide ${viewMode === "surveys" ? "bg-amber-500/20 text-amber-200" : "bg-white/5 text-white/50"}`}
+                >
+                  Satara survey
+                </button>
+              </div>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
