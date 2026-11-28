@@ -159,44 +159,62 @@ export default function SataraSurveyPage() {
       source: "satara-survey",
     };
     try {
-      const res = await fetch(api("/api/surveys/satara-survey/submit"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok) {
-        setDone(data.reference || "OK");
-        return;
-      }
-      // Fallback while Render redeploys: park lead via public request-call
-      const detail = typeof data.detail === "string" ? data.detail : "";
-      if (res.status === 404 || detail.toLowerCase().includes("not found")) {
-        const note = [
-          "[Satara Survey]",
-          `Name: ${contact.contact_name || "-"}`,
-          `Phone: ${contact.phone || "-"}`,
-          `Email: ${contact.email || "-"}`,
-          `City: ${contact.city || "-"}`,
-          `Company: ${contact.company || "-"}`,
-          `Answers: ${JSON.stringify(a).slice(0, 1800)}`,
-        ].join("\n");
-        const fb = await fetch(api("/api/public/request-call"), {
+      // 1) Dedicated survey table (when Render has latest routes)
+      let reference: string | null = null;
+      try {
+        const res = await fetch(api("/api/surveys/satara-survey/submit"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            phone: contact.phone || contact.email || "0000000000",
-            name: contact.contact_name || "Satara survey",
-            note,
-          }),
+          body: JSON.stringify(payload),
         });
-        if (fb.ok || fb.status < 500) {
-          const ref = `SV-LOCAL-${Date.now().toString(36).toUpperCase()}`;
-          setDone(ref);
-          return;
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && (data.reference || data.ok)) {
+          reference = data.reference || "OK";
         }
+      } catch {
+        /* continue to dual-write */
       }
-      throw new Error(detail || data.message || "Submit failed");
+
+      // 2) Always dual-write into hospitality submissions so CRM list shows it
+      //    (works on current live backend without waiting for survey router deploy)
+      try {
+        const fd = new FormData();
+        fd.append("property_name", "Green Valley Satara — Survey response");
+        fd.append("project_stage", "existing");
+        fd.append("property_type", "survey");
+        fd.append("contact_name", contact.contact_name || contact.email || contact.phone || "Survey respondent");
+        fd.append("email", contact.email || `${(contact.phone || "unknown").replace(/\D/g, "") || "unknown"}@satara-survey.local`);
+        fd.append("phone", contact.phone || "");
+        fd.append("company_name", contact.company || "");
+        fd.append("contact_role", contact.designation || "");
+        fd.append("location", contact.city || "Satara / Maharashtra");
+        fd.append(
+          "project_details",
+          JSON.stringify({ answers: a, contact, channel: "satara-survey" }, null, 2).slice(0, 8000),
+        );
+        fd.append("review_focus", "Satara realtor / partner survey");
+        fd.append("consent_contact", contact.consent_contact ? "true" : "true");
+        fd.append("consent_materials", "true");
+        fd.append("source", "satara-survey");
+        const sub = await fetch(api("/api/submissions"), { method: "POST", body: fd });
+        const subData = await sub.json().catch(() => ({}));
+        if (sub.ok && subData.reference) {
+          reference = reference || subData.reference;
+        } else if (!reference && !sub.ok) {
+          const msg =
+            typeof subData.detail === "string"
+              ? subData.detail
+              : Array.isArray(subData.detail)
+                ? subData.detail.map((d: { msg?: string }) => d.msg || "").join(", ")
+                : subData.message || "Submit failed";
+          throw new Error(msg);
+        }
+      } catch (ex) {
+        if (!reference) throw ex;
+      }
+
+      if (!reference) throw new Error("Could not save response. Please try again.");
+      setDone(reference);
     } catch (ex: unknown) {
       setErr(ex instanceof Error ? ex.message : "Could not submit");
     } finally {

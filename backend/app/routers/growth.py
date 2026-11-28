@@ -2825,3 +2825,56 @@ def landing_survey_submit_alias(
     db.commit()
     db.refresh(row)
     return {"ok": True, "reference": row.reference, "id": str(row.id)}
+
+
+@router.get("/api/surveys/responses")
+def landing_survey_list_alias(
+    slug: str | None = None,
+    limit: int = 100,
+    db: Session = Depends(get_db),
+    _admin=Depends(require_admin),
+):
+    """Admin list of landing survey responses (Satara etc.)."""
+    from app.models.survey_response import LandingSurveyResponse
+
+    q = db.query(LandingSurveyResponse).order_by(LandingSurveyResponse.created_at.desc())
+    if slug:
+        q = q.filter(LandingSurveyResponse.survey_slug == slug.strip().lower())
+    rows = q.limit(min(limit, 500)).all()
+    items = []
+    for row in rows:
+        items.append(
+            {
+                "id": str(row.id),
+                "reference": row.reference,
+                "survey_slug": row.survey_slug,
+                "contact_name": row.contact_name,
+                "designation": row.designation,
+                "company": row.company,
+                "email": row.email,
+                "phone": row.phone,
+                "city": row.city,
+                "answers": row.answers or {},
+                "consent_contact": bool(row.consent_contact),
+                "status": row.status,
+                "source": row.source,
+                "created_at": row.created_at.isoformat() if row.created_at else None,
+            }
+        )
+    return {"items": items, "count": len(items)}
+
+
+@router.delete("/api/surveys/responses/{response_id}")
+def landing_survey_delete_alias(
+    response_id: uuid.UUID,
+    db: Session = Depends(get_db),
+    _admin=Depends(require_admin),
+):
+    from app.models.survey_response import LandingSurveyResponse
+
+    row = db.query(LandingSurveyResponse).filter(LandingSurveyResponse.id == response_id).first()
+    if not row:
+        raise HTTPException(404, "Not found")
+    db.delete(row)
+    db.commit()
+    return {"ok": True}

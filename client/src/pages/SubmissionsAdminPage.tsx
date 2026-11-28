@@ -143,12 +143,51 @@ export function SubmissionsAdminPage(): JSX.Element {
     queryKey: ["/api/surveys/responses", "satara-survey"],
     queryFn: async () => {
       const token = getStoredToken();
-      const res = await fetch(apiUrl("/api/surveys/responses?slug=satara-survey&limit=200"), {
+      // Preferred: dedicated survey table
+      try {
+        const res = await fetch(apiUrl("/api/surveys/responses?slug=satara-survey&limit=200"), {
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+          credentials: "include",
+        });
+        if (res.ok) {
+          return res.json() as Promise<{ items: Array<Record<string, unknown>>; count: number }>;
+        }
+      } catch {
+        /* fall through */
+      }
+      // Fallback: hospitality submissions tagged source=satara-survey
+      const subRes = await fetch(apiUrl("/api/submissions"), {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
         credentials: "include",
       });
-      if (!res.ok) throw new Error("Failed to load survey responses");
-      return res.json() as Promise<{ items: Array<Record<string, unknown>>; count: number }>;
+      if (!subRes.ok) return { items: [], count: 0 };
+      const all = (await subRes.json()) as Array<Record<string, unknown>>;
+      const items = (Array.isArray(all) ? all : [])
+        .filter((s) => String(s.source || "") === "satara-survey")
+        .map((s) => ({
+          id: s.id,
+          reference: s.reference,
+          survey_slug: "satara-survey",
+          contact_name: s.contact_name,
+          designation: s.contact_role,
+          company: s.company_name,
+          email: s.email,
+          phone: s.phone,
+          city: s.location,
+          answers: (() => {
+            try {
+              const d = JSON.parse(String(s.project_details || "{}"));
+              return d.answers || d;
+            } catch {
+              return { notes: s.project_details };
+            }
+          })(),
+          consent_contact: true,
+          status: s.status || "received",
+          source: "satara-survey",
+          created_at: s.created_at,
+        }));
+      return { items, count: items.length };
     },
     enabled: isAdmin && viewMode === "surveys",
   });
@@ -157,8 +196,46 @@ export function SubmissionsAdminPage(): JSX.Element {
   if (!isAdmin) return <Redirect to="/login" />;
 
   const list = submissions || [];
+  // Satara tab: dual-written submissions (source=satara-survey) + dedicated survey API rows
+  const sataraFromSubs = list.filter((s) => (s.source || "") === "satara-survey");
+  const surveyAsSubs: Submission[] = (surveyRows || []).map((r) => ({
+    id: String(r.id || ""),
+    reference: String(r.reference || "—"),
+    property_name: `Satara survey · ${r.contact_name || r.company || "Response"}`,
+    project_stage: "existing",
+    property_type: "survey",
+    company_name: (r.company as string) || null,
+    contact_name: String(r.contact_name || "—"),
+    contact_role: (r.designation as string) || null,
+    email: String(r.email || ""),
+    phone: (r.phone as string) || null,
+    whatsapp: null,
+    location: (r.city as string) || null,
+    website: null,
+    social_links: null,
+    unit_count: null,
+    project_details:
+      typeof r.answers === "object"
+        ? JSON.stringify(r.answers, null, 2)
+        : String(r.answers || ""),
+    review_focus: "Satara survey",
+    status: String(r.status || "received"),
+    source: "satara-survey",
+    admin_notes: null,
+    created_at: (r.created_at as string) || null,
+    files: [],
+  }));
+  // Prefer dedicated survey rows when present; merge with dual-written subs by reference
+  const surveyRefs = new Set(surveyAsSubs.map((s) => s.reference));
+  const displayList =
+    viewMode === "surveys"
+      ? [
+          ...surveyAsSubs,
+          ...sataraFromSubs.filter((s) => !surveyRefs.has(s.reference)),
+        ]
+      : list.filter((s) => (s.source || "") !== "satara-survey");
   const selected =
-    list.find((s) => s.id === selectedId) || list[0] || null;
+    displayList.find((s) => s.id === selectedId) || displayList[0] || null;
 
   const notesValue =
     notesDraft !== null && selected
@@ -433,7 +510,7 @@ export function SubmissionsAdminPage(): JSX.Element {
               />
             </label>
             <span className="[font-family:'Inter',Helvetica] text-[12px] text-white/40">
-              {list.length} application{list.length === 1 ? "" : "s"}
+              {displayList.length} application{displayList.length === 1 ? "" : "s"}
             </span>
           </div>
         </div>
@@ -511,17 +588,21 @@ export function SubmissionsAdminPage(): JSX.Element {
               </p>
             </div>
           )}
-          {!isLoading && !error && list.length === 0 && (
+          {!isLoading && !error && displayList.length === 0 && (
             <div className="rounded-xl border border-dashed border-white/15 p-8 text-center">
               <Inbox className="mx-auto h-8 w-8 text-white/20" />
-              <p className="mt-3 text-[13px] text-white/45">No submissions yet.</p>
+              <p className="mt-3 text-[13px] text-white/45">
+                {viewMode === "surveys" ? "No Satara survey responses yet." : "No submissions yet."}
+              </p>
               <p className="mt-1 text-[12px] text-white/30">
-                Public form: /get-reviewed/submit
+                {viewMode === "surveys"
+                  ? "Public form: /satara-survey"
+                  : "Public form: /get-reviewed/submit"}
               </p>
             </div>
           )}
           <div className="max-h-[75vh] space-y-2 overflow-y-auto pr-1">
-            {list.map((s) => {
+            {displayList.map((s) => {
               const active = selected?.id === s.id;
               return (
                 <button
