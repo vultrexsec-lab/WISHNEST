@@ -6,10 +6,8 @@
 import { useEffect, useMemo, useState, FormEvent } from "react";
 import { Link } from "wouter";
 
-const WA_DIGITS =
-  (typeof import.meta !== "undefined" &&
-    (import.meta.env.VITE_WHATSAPP_BUSINESS_NUMBER as string)?.replace(/\D/g, "")) ||
-  "9199440961";
+/** Design-value landing WhatsApp — fixed business line */
+const WA_DIGITS = "9199440961";
 
 const ALLOWED_UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
 
