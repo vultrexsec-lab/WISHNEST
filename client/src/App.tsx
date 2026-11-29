@@ -26,6 +26,7 @@ import { ReimagingPage } from "@/pages/ReimagingPage";
 import { SocialPage } from "@/pages/SocialPage";
 import { GetReviewedPage } from "@/pages/GetReviewedPage";
 import { InviteLandingPage } from "@/pages/InviteLandingPage";
+import ProjectLeadPage from "@/pages/ProjectLeadPage";
 import { AdvisoryLandingPage } from "@/pages/AdvisoryLandingPage";
 import ArrowXDesignValuePage, { ArrowXDesignValuePrivacyPage } from "@/pages/ArrowXDesignValuePage";
 import SataraSurveyPage from "@/pages/SataraSurveyPage";
@@ -123,6 +124,7 @@ function Router() {
         <Route path="/policy" component={PolicyPage} />
         <Route path="/privacy" component={PolicyPage} />
         <Route path="/invite" component={InviteLandingPage} />
+        <Route path="/project" component={ProjectLeadPage} />
         <Route path="/satara-survey" component={SataraSurveyPage} />
         <Route path="/advisory/design-value/privacy" component={ArrowXDesignValuePrivacyPage} />
         <Route path="/advisory/design-value" component={ArrowXDesignValuePage} />
