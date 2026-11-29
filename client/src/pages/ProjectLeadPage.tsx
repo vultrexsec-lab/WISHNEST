@@ -16,7 +16,7 @@ function apiUrl(path: string) {
 }
 
 /** Campaign WhatsApp — user specified */
-const WA_NUMBER = "917906022051";
+const WA_NUMBER = "919199440961";
 
 const PROJECT_TYPES = [
   "Hotel / resort (new)",
@@ -377,7 +377,7 @@ export default function ProjectLeadPage() {
               <li>Next step only if both sides agree in writing</li>
             </ul>
             <a className="pl-btn pl-ghost" href={waHref} target="_blank" rel="noreferrer">
-              WhatsApp +91 79060 22051
+              Message on WhatsApp
             </a>
           </div>
 
