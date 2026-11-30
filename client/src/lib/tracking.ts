@@ -12,12 +12,17 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     fbq?: (...args: unknown[]) => void;
     lintrk?: ((...args: unknown[]) => void) & { q?: unknown[] };
+    oaiq?: (...args: unknown[]) => void;
   }
 }
 
 const GA_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID || "").trim();
 const META_ID = (import.meta.env.VITE_META_PIXEL_ID || "").trim();
 const LI_ID = (import.meta.env.VITE_LINKEDIN_PARTNER_ID || "").trim();
+/** OpenAI / ChatGPT Ads pixel — hard-coded from Ads Manager; override via env if needed */
+const OPENAI_PIXEL_ID = (
+  import.meta.env.VITE_OPENAI_PIXEL_ID || "9PtRinQ4PUqP8ho9X3E3Zy"
+).trim();
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
 
@@ -113,7 +118,31 @@ window._linkedin_data_partner_ids.push(_linkedin_partner_id);
 `;
     document.head.appendChild(s);
   }
+
+  // OpenAI Ads pixel (ChatGPT Ads) — ensure init even if index.html snippet missed a deploy
+  if (OPENAI_PIXEL_ID && typeof window !== "undefined") {
+    if (!window.oaiq) {
+      const q = function (...args: unknown[]) {
+        (q as unknown as { q: unknown[] }).q.push(args);
+      } as ((...args: unknown[]) => void) & { q: unknown[] };
+      q.q = [];
+      window.oaiq = q;
+      if (!document.getElementById("openai-ads-pixel")) {
+        const s = document.createElement("script");
+        s.id = "openai-ads-pixel";
+        s.async = true;
+        s.src = "https://bzrcdn.openai.com/sdk/oaiq.min.js";
+        document.head.appendChild(s);
+      }
+    }
+    try {
+      window.oaiq("init", { pixelId: OPENAI_PIXEL_ID, debug: false });
+    } catch {
+      /* ignore */
+    }
+  }
 }
+
 
 export function trackPageView(path: string): void {
   if (GA_ID && window.gtag) {
@@ -125,6 +154,22 @@ export function trackPageView(path: string): void {
   }
   if (META_ID && window.fbq) {
     window.fbq("track", "PageView");
+  }
+  if (OPENAI_PIXEL_ID && window.oaiq) {
+    try {
+      window.oaiq("measure", "page_viewed", {
+        type: "contents",
+        contents: [
+          {
+            id: path || window.location.pathname,
+            name: document.title || path,
+            content_type: "page",
+          },
+        ],
+      });
+    } catch {
+      /* ignore */
+    }
   }
 }
 
@@ -145,5 +190,27 @@ export function trackEvent(
   }
   if (LI_ID && window.lintrk && (name === "generate_lead" || name === "submit_application")) {
     window.lintrk("track", { conversion_id: LI_ID });
+  }
+  if (
+    OPENAI_PIXEL_ID &&
+    window.oaiq &&
+    (name === "generate_lead" ||
+      name === "submit_application" ||
+      name === "lead_created")
+  ) {
+    try {
+      const eventId =
+        typeof params?.event_id === "string"
+          ? params.event_id
+          : `lead_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+      window.oaiq(
+        "measure",
+        "lead_created",
+        { type: "customer_action" },
+        { event_id: eventId },
+      );
+    } catch {
+      /* ignore */
+    }
   }
 }

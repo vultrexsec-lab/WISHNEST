@@ -6,6 +6,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { trackEvent } from "@/lib/tracking";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || "").replace(
   /\/$/,
@@ -208,7 +209,16 @@ export default function ProjectLeadPage() {
             : data.message || "Could not submit. Please try WhatsApp.",
         );
       }
-      setDone(data.reference || "OK");
+      const ref = data.reference || "OK";
+      setDone(ref);
+      try {
+        trackEvent("lead_created", {
+          event_id: String(data.id || ref),
+          source: "ad_project_landing",
+        });
+      } catch {
+        /* ignore */
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Submit failed");
