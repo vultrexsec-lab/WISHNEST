@@ -326,7 +326,7 @@ export default function ProjectLeadPage() {
           </Link>
           <div className="pl-top-actions">
             <a className="pl-btn pl-btn-sm pl-ghost" href="#request">
-              Request
+              Form
             </a>
             <a className="pl-btn pl-btn-sm" href={waHref} target="_blank" rel="noreferrer">
               WhatsApp
@@ -335,118 +335,27 @@ export default function ProjectLeadPage() {
         </div>
       </header>
 
-      <section className="pl-hero">
-        <video
-          className="pl-hero-media"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/advisory/images/bridge-house-render.png"
-          controlsList="nodownload noplaybackrate noremoteplayback"
-          disablePictureInPicture
-          onContextMenu={(e) => e.preventDefault()}
-          aria-hidden
-        >
-          <source src="/advisory/videos/land-potential.mp4" type="video/mp4" />
-        </video>
-        <img
-          className="pl-hero-fallback"
-          src="/advisory/images/bridge-house-render.png"
-          alt=""
-        />
-        <div className="pl-hero-shade" />
-        <div className="pl-wrap pl-hero-copy">
-          <p className="pl-eyebrow">Architecture for hospitality &amp; second homes</p>
-          <h1>Build the right project — before you spend on the wrong plan.</h1>
-          <p className="pl-lede">
-            For owners and developers of hotels, resorts, villas and land. A complimentary initial
-            design conversation with design partner ArrowX. Clear thinking on site, product and
-            guest experience — no obligation to proceed.
-          </p>
-          <div className="pl-meta">
-            <span>Owners &amp; developers</span>
-            <span>2-minute form</span>
-            <span>WhatsApp reply option</span>
-          </div>
-          <div className="pl-actions">
-            <a className="pl-btn pl-btn-lg" href="#request">
-              Request a conversation
-            </a>
-            <a className="pl-btn pl-ghost-light" href={waHref} target="_blank" rel="noreferrer">
-              Prefer WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="pl-strip">
-        <div className="pl-wrap pl-strip-grid">
+      <section className="pl-banner">
+        <div className="pl-wrap pl-banner-inner">
           <div>
-            <h3>What you get</h3>
-            <p>
-              A structured first discussion on site logic, product type, guest sequence and
-              commercial sense — not a free full design set or construction drawings.
+            <p className="pl-eyebrow">WishNest × ArrowX</p>
+            <h1>15-minute property assessment</h1>
+            <p className="pl-banner-sub">
+              Hotels, resorts &amp; villas in Uttarakhand — fill the form below. No obligation.
             </p>
           </div>
-          <div>
-            <h3>Who this is for</h3>
-            <p>
-              Landowners, hotel and resort operators, villa developers and promoters planning new
-              or upgraded hospitality product in India and similar markets.
-            </p>
-          </div>
-          <div>
-            <h3>How WishNest fits</h3>
-            <p>
-              WishNest is an independent editorial platform. Design exploration is with partner
-              ArrowX. Editorial coverage is never sold as a package with design work.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="pl-wrap pl-pain">
-        <p className="pl-eyebrow">Typical situations we discuss</p>
-        <div className="pl-pain-grid">
-          <div className="pl-pain-card">
-            <h3>Operating property feels dated</h3>
-            <p>Rooms, arrival or F&amp;B no longer match the rate you want to defend.</p>
-          </div>
-          <div className="pl-pain-card">
-            <h3>Land without a clear product</h3>
-            <p>You own land and need a credible hospitality or villa direction before capital.</p>
-          </div>
-          <div className="pl-pain-card">
-            <h3>New resort or boutique</h3>
-            <p>Keys, villa mix and guest journey need to be set before detailed drawings.</p>
-          </div>
-          <div className="pl-pain-card">
-            <h3>Second home / villa community</h3>
-            <p>Privacy, views and shared amenities need a coherent architectural plan.</p>
-          </div>
+          <a className="pl-btn pl-btn-sm" href={waHref} target="_blank" rel="noreferrer">
+            WhatsApp
+          </a>
         </div>
       </section>
 
       <section className="pl-wrap pl-form-sec" id="request">
         <div className="pl-form-grid">
-          <div className="pl-form-intro">
-            <p className="pl-eyebrow">Start here</p>
-            <h2>Book a 15-minute property assessment</h2>
-            <p className="pl-muted">
-              Answer a few questions so we can prepare for your call. Prefer chat? Use WhatsApp — same team.
-            </p>
-            <ul className="pl-list">
-              <li>Hotel, resort, boutique, villa or land</li>
-              <li>New build, upgrade or repositioning</li>
-              <li>Next step only if both sides agree in writing</li>
-            </ul>
-            <a className="pl-btn pl-ghost" href={waHref} target="_blank" rel="noreferrer">
-              Message on WhatsApp
-            </a>
-          </div>
+          <form className="pl-card pl-card-first" onSubmit={onSubmit}>
+            <p className="pl-form-title">Book your assessment</p>
+            <p className="pl-form-sub">Takes under 2 minutes. We call only on the slot you prefer.</p>
 
-          <form className="pl-card" onSubmit={onSubmit}>
             <label className="pl-field">
               <span>1. Full Name *</span>
               <input
@@ -523,21 +432,21 @@ export default function ProjectLeadPage() {
                 ))}
               </select>
             </label>
-            <fieldset className="pl-field pl-radios">
-              <legend>6. Estimated Project Budget *</legend>
-              {BUDGETS.map((b) => (
-                <label key={b} className="pl-radio">
-                  <input
-                    type="radio"
-                    name="budget"
-                    value={b}
-                    checked={form.budget === b}
-                    onChange={() => set("budget", b)}
-                  />
-                  <span>{b}</span>
-                </label>
-              ))}
-            </fieldset>
+            <label className="pl-field">
+              <span>6. Estimated Project Budget *</span>
+              <select
+                value={form.budget}
+                onChange={(e) => set("budget", e.target.value)}
+                required
+              >
+                <option value="">Select budget range…</option>
+                {BUDGETS.map((b) => (
+                  <option key={b} value={b}>
+                    {b}
+                  </option>
+                ))}
+              </select>
+            </label>
             <label className="pl-field">
               <span>7. Project Timeline *</span>
               <select
@@ -583,6 +492,23 @@ export default function ProjectLeadPage() {
               you.
             </p>
           </form>
+        </div>
+      </section>
+
+      <section className="pl-strip pl-strip-below">
+        <div className="pl-wrap pl-strip-grid">
+          <div>
+            <h3>What you get</h3>
+            <p>A focused 15-minute call on site, product type and next design steps — not a free full design package.</p>
+          </div>
+          <div>
+            <h3>Who this is for</h3>
+            <p>Owners and developers planning hotels, resorts or villas in Uttarakhand.</p>
+          </div>
+          <div>
+            <h3>After you submit</h3>
+            <p>We confirm on WhatsApp and schedule your preferred slot. No obligation to proceed.</p>
+          </div>
         </div>
       </section>
 
@@ -680,15 +606,6 @@ export default function ProjectLeadPage() {
         </div>
       </footer>
 
-      <div className="pl-sticky">
-        <a className="pl-btn" href="#request">
-          Request conversation
-        </a>
-        <a className="pl-btn pl-ghost-dark" href={waHref} target="_blank" rel="noreferrer">
-          WhatsApp
-        </a>
-      </div>
-
       {lb && lightbox !== null && (
         <div
           className="pl-lb"
@@ -741,7 +658,7 @@ export default function ProjectLeadPage() {
 }
 
 const PL_CSS = `
-.pl-root{--ink:#14201c;--muted:#5c6b64;--line:#d7ddd8;--paper:#f5f3ee;--green:#1c3d32;--gold:#c4a574;margin:0;font:16px/1.55 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);min-height:100vh;padding-bottom:72px}
+.pl-root{--ink:#14201c;--muted:#5c6b64;--line:#d7ddd8;--paper:#f5f3ee;--green:#1c3d32;--gold:#c4a574;margin:0;font:16px/1.45 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);min-height:100vh;padding-bottom:24px}
 .pl-wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 .pl-eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold);margin:0 0 .5rem}
 .pl-top{position:sticky;top:0;z-index:30;background:rgba(245,243,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -749,19 +666,14 @@ const PL_CSS = `
 .pl-top-actions{display:flex;gap:8px}
 .pl-brand{font-family:Georgia,serif;font-size:1.15rem;color:var(--ink);text-decoration:none}
 .pl-brand span{color:var(--green);font-size:.95rem}
-.pl-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#f7f5ef;overflow:hidden}
-.pl-hero-media,.pl-hero-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pl-hero-fallback{opacity:0;z-index:0}
-.pl-hero-media{z-index:0}
-.pl-hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,#0d1a14f6 12%,#0d1a1499 50%,#0d1a1433)}
-.pl-hero-copy{position:relative;z-index:2;padding:48px 20px 44px}
-.pl-hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.15;margin:0 0 1rem;max-width:18ch}
-.pl-lede{max-width:36rem;margin:0 0 1.1rem;opacity:.95;font-size:1.05rem}
-.pl-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.25rem}
-.pl-meta span{font-size:.75rem;padding:6px 12px;border-radius:999px;border:1px solid rgba(232,212,168,.4);background:rgba(13,26,20,.35)}
+.pl-banner{background:linear-gradient(135deg,#1c3d32 0%,#0d1a14 100%);color:#f7f5ef;padding:20px 0 18px;border-bottom:1px solid rgba(232,212,168,.2)}
+.pl-banner-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pl-banner h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.25rem,3.5vw,1.65rem);line-height:1.2;margin:0 0 .35rem}
+.pl-banner-sub{margin:0;font-size:.88rem;opacity:.88;max-width:28rem;line-height:1.4}
+.pl-banner .pl-eyebrow{color:var(--gold);margin-bottom:.35rem}
 .pl-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:8px;border:0;background:#e8d4a8;color:#14201c;font-weight:650;font:inherit;cursor:pointer;text-decoration:none}
 .pl-btn:hover{filter:brightness(1.03)}
-.pl-btn-lg{padding:14px 22px}
+.pl-btn-lg{padding:12px 18px;font-size:.95rem}
 .pl-btn-sm{padding:8px 14px;font-size:.85rem}
 .pl-btn-block{width:100%}
 .pl-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
@@ -779,22 +691,20 @@ const PL_CSS = `
 .pl-pain-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px}
 .pl-pain-card h3{font-family:Georgia,serif;font-weight:400;font-size:1.05rem;margin:0 0 .35rem}
 .pl-pain-card p{margin:0;color:var(--muted);font-size:.9rem}
-.pl-form-sec{padding:48px 20px}
-.pl-form-grid{display:grid;gap:32px}
-@media(min-width:900px){.pl-form-grid{grid-template-columns:1fr 1.05fr;align-items:start}}
-.pl-form-intro h2{font-family:Georgia,serif;font-weight:400;margin:.25rem 0 0.75rem}
+.pl-form-sec{padding:16px 16px 28px}
+.pl-form-grid{display:block;max-width:480px;margin:0 auto}
+.pl-form-title{font-family:Georgia,serif;font-size:1.2rem;margin:0 0 .25rem;color:var(--green)}
+.pl-form-sub{margin:0 0 14px;font-size:.85rem;color:var(--muted);line-height:1.4}
+.pl-strip-below{padding:28px 0}
 .pl-list{padding-left:1.1rem;color:var(--muted);margin:1rem 0 1.25rem}
-.pl-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 10px 32px rgba(20,32,28,.05)}
-.pl-field{display:block;margin-bottom:14px}
-.pl-field span,.pl-field legend{display:block;font-size:.82rem;font-weight:650;margin-bottom:6px}
-.pl-hint{display:block!important;font-weight:400!important;font-size:.75rem!important;color:var(--muted);margin-top:6px}
-.pl-radios{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;background:#fafaf8}
-.pl-radios legend{padding:0 4px}
-.pl-radio{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.92rem;font-weight:400;cursor:pointer}
-.pl-radio input{width:auto}
-.pl-field input,.pl-field select,.pl-field textarea{width:100%;box-sizing:border-box;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fafaf8}
+.pl-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 8px 24px rgba(20,32,28,.05)}
+.pl-card-first{margin-top:0}
+.pl-field{display:block;margin-bottom:10px}
+.pl-field span{display:block;font-size:.78rem;font-weight:650;margin-bottom:4px;color:#2a3530}
+.pl-hint{display:block!important;font-weight:400!important;font-size:.7rem!important;color:var(--muted);margin-top:4px;line-height:1.3}
+.pl-field input,.pl-field select,.pl-field textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:#fafaf8;min-height:44px}
 .pl-field input:focus,.pl-field select:focus,.pl-field textarea:focus{outline:2px solid rgba(28,61,50,.25);border-color:var(--green)}
-.pl-consent{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted);margin:12px 0 16px}
+.pl-consent{display:flex;gap:8px;align-items:flex-start;font-size:.8rem;color:var(--muted);margin:8px 0 12px;line-height:1.35}
 .pl-err{color:#a32e20;font-size:.9rem}
 .pl-fine{font-size:.78rem;color:var(--muted);margin-top:12px}
 .pl-muted{color:var(--muted)}
@@ -822,7 +732,7 @@ const PL_CSS = `
 .pl-ref{font-family:ui-monospace,monospace;color:var(--green)}
 .pl-foot{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:var(--muted)}
 .pl-foot a{color:var(--green)}
-.pl-sticky{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;gap:8px;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(245,243,238,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+
 .pl-lb{position:fixed;inset:0;z-index:100;background:rgba(8,12,10,.92);display:flex;align-items:center;justify-content:center;padding:48px 16px 24px}
 .pl-lb-fig{margin:0;max-width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center}
 .pl-lb-fig img{max-width:100%;max-height:min(78vh,820px);object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
@@ -832,5 +742,5 @@ const PL_CSS = `
 .pl-lb-nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.1);color:#fff;width:44px;height:44px;border-radius:999px;font-size:1.6rem;cursor:pointer}
 .pl-lb-prev{left:10px}
 .pl-lb-next{right:10px}
-@media(prefers-reduced-motion:reduce){.pl-hero-media{display:none}.pl-hero-fallback{opacity:1}.pl-gallery-item img{transition:none}}
+@media(prefers-reduced-motion:reduce){.pl-gallery-item img{transition:none}}
 `;
