@@ -20,19 +20,41 @@ function apiUrl(path: string) {
 const WA_NUMBER = "919406558643";
 
 const PROJECT_TYPES = [
-  "Hotel / resort (new)",
-  "Operating hotel / resort upgrade",
-  "Boutique stay",
-  "Villa / second home",
-  "Villa community",
-  "Land — hospitality potential",
-  "Other",
+  "New Hotel / Resort",
+  "Luxury Villa",
+  "Existing Property Redesign / Renovation",
 ];
 
-const STAGES = [
-  { value: "upcoming", label: "Upcoming / planning" },
-  { value: "under_development", label: "Under development" },
-  { value: "existing", label: "Operating property" },
+const UK_CITIES = [
+  "Dehradun",
+  "Mussoorie",
+  "Rishikesh",
+  "Nainital",
+  "Tehri",
+  "Mukteshwar",
+  "Other (Uttarakhand)",
+];
+
+const LAND_STATUS = [
+  "I already own land",
+  "I own an existing building / property",
+  "Looking to acquire land or property",
+  "Not sure yet",
+];
+
+const BUDGETS = [
+  "₹1 Crore – ₹2 Crores",
+  "₹2 Crores – ₹3 Crores",
+  "₹3 Crores – ₹4 Crores",
+  "₹4 Crores – ₹5 Crores",
+  "₹5 Crores+",
+];
+
+const TIMELINES = [
+  "Immediately",
+  "Within 1–3 Months",
+  "3–6 Months",
+  "6+ Months / Exploring",
 ];
 
 const GALLERY = [
@@ -111,11 +133,12 @@ export default function ProjectLeadPage() {
     contact_name: "",
     email: "",
     phone: "",
-    location: "",
     property_type: "",
-    project_stage: "upcoming",
-    property_name: "",
-    project_details: "",
+    location: "",
+    land_status: "",
+    budget: "",
+    timeline: "",
+    preferred_slot: "",
     consent: false,
   });
   const [busy, setBusy] = useState(false);
@@ -151,47 +174,80 @@ export default function ProjectLeadPage() {
     const email = form.email.trim();
     const phone = form.phone.trim();
     if (name.length < 2) {
-      setError("Please enter your name.");
-      return;
-    }
-    if (!email.includes("@")) {
-      setError("Please enter a valid email.");
+      setError("Please enter your full name.");
       return;
     }
     if (phone.replace(/\D/g, "").length < 8) {
       setError("Please enter a valid mobile / WhatsApp number.");
       return;
     }
+    if (!form.property_type) {
+      setError("Please select a project type.");
+      return;
+    }
+    if (!form.location) {
+      setError("Please select property location / city.");
+      return;
+    }
+    if (!form.land_status) {
+      setError("Please select current property / land status.");
+      return;
+    }
+    if (!form.budget) {
+      setError("Please select an estimated project budget.");
+      return;
+    }
+    if (!form.timeline) {
+      setError("Please select a project timeline.");
+      return;
+    }
+    if (!form.preferred_slot.trim()) {
+      setError("Please share a preferred time slot for the 15-minute call.");
+      return;
+    }
     if (!form.consent) {
       setError("Please confirm we may contact you about this request.");
       return;
     }
+    // API requires email — use provided or a reachable placeholder from phone
+    const emailSafe = email.includes("@")
+      ? email
+      : `lead+${phone.replace(/\D/g, "").slice(-10)}@wishnest.leads`;
     setBusy(true);
     try {
       const utm = utmFromWindow();
-      const propName =
-        form.property_name.trim() ||
-        `${form.property_type || "Project"} — ${form.location.trim() || name}`;
+      const propName = `${form.property_type} — ${form.location}`.slice(0, 255);
+      const stage =
+        form.land_status.includes("existing building") ||
+        form.property_type.includes("Redesign")
+          ? "existing"
+          : form.land_status.includes("Looking")
+            ? "upcoming"
+            : "upcoming";
       const fd = new FormData();
-      fd.append("property_name", propName.slice(0, 255));
+      fd.append("property_name", propName);
       fd.append("contact_name", name);
-      fd.append("email", email);
+      fd.append("email", emailSafe);
       fd.append("phone", phone);
       fd.append("whatsapp", phone);
-      fd.append("location", form.location.trim());
-      fd.append("property_type", form.property_type || "Hospitality / villa");
-      fd.append("project_stage", form.project_stage);
+      fd.append("location", form.location);
+      fd.append("property_type", form.property_type);
+      fd.append("project_stage", stage);
       fd.append(
         "project_details",
         [
-          form.project_details.trim() || "(No extra detail)",
-          `Type: ${form.property_type || "n/a"}`,
-          "Inbound from /project ad landing — initial design conversation request.",
+          "Inbound from /project — Initial Property Assessment (15 min).",
+          `Project type: ${form.property_type}`,
+          `Location: ${form.location}`,
+          `Land / property status: ${form.land_status}`,
+          `Estimated budget: ${form.budget}`,
+          `Timeline: ${form.timeline}`,
+          `Preferred call slot: ${form.preferred_slot.trim()}`,
         ].join("\n"),
       );
       fd.append(
         "review_focus",
-        "Complimentary initial design perspective / project conversation (ArrowX)",
+        "15-minute Initial Property Assessment call",
       );
       fd.append("source", "ad_project_landing");
       fd.append("consent_contact", "true");
@@ -376,10 +432,9 @@ export default function ProjectLeadPage() {
         <div className="pl-form-grid">
           <div className="pl-form-intro">
             <p className="pl-eyebrow">Start here</p>
-            <h2>Request an initial design conversation</h2>
+            <h2>Book a 15-minute property assessment</h2>
             <p className="pl-muted">
-              Takes about two minutes. We use your details only to respond. Prefer chat? Use
-              WhatsApp — same team.
+              Answer a few questions so we can prepare for your call. Prefer chat? Use WhatsApp — same team.
             </p>
             <ul className="pl-list">
               <li>Hotel, resort, boutique, villa or land</li>
@@ -393,26 +448,17 @@ export default function ProjectLeadPage() {
 
           <form className="pl-card" onSubmit={onSubmit}>
             <label className="pl-field">
-              <span>Your name *</span>
+              <span>1. Full Name *</span>
               <input
                 value={form.contact_name}
                 onChange={(e) => set("contact_name", e.target.value)}
                 autoComplete="name"
+                placeholder="Your full name"
                 required
               />
             </label>
             <label className="pl-field">
-              <span>Email *</span>
-              <input
-                type="email"
-                value={form.email}
-                onChange={(e) => set("email", e.target.value)}
-                autoComplete="email"
-                required
-              />
-            </label>
-            <label className="pl-field">
-              <span>Mobile / WhatsApp *</span>
+              <span>2. Phone / WhatsApp Number *</span>
               <input
                 value={form.phone}
                 onChange={(e) => set("phone", e.target.value)}
@@ -422,20 +468,23 @@ export default function ProjectLeadPage() {
               />
             </label>
             <label className="pl-field">
-              <span>City / region</span>
+              <span>Email (optional — for confirmation)</span>
               <input
-                value={form.location}
-                onChange={(e) => set("location", e.target.value)}
-                placeholder="e.g. Lonavala, Jim Corbett, Goa"
+                type="email"
+                value={form.email}
+                onChange={(e) => set("email", e.target.value)}
+                autoComplete="email"
+                placeholder="you@email.com"
               />
             </label>
             <label className="pl-field">
-              <span>Project type</span>
+              <span>3. Project Type *</span>
               <select
                 value={form.property_type}
                 onChange={(e) => set("property_type", e.target.value)}
+                required
               >
-                <option value="">Select…</option>
+                <option value="">Select project type…</option>
                 {PROJECT_TYPES.map((t) => (
                   <option key={t} value={t}>
                     {t}
@@ -444,33 +493,75 @@ export default function ProjectLeadPage() {
               </select>
             </label>
             <label className="pl-field">
-              <span>Stage</span>
+              <span>4. Property Location / City *</span>
               <select
-                value={form.project_stage}
-                onChange={(e) => set("project_stage", e.target.value)}
+                value={form.location}
+                onChange={(e) => set("location", e.target.value)}
+                required
               >
-                {STAGES.map((s) => (
-                  <option key={s.value} value={s.value}>
-                    {s.label}
+                <option value="">Select city / district…</option>
+                {UK_CITIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+              <span className="pl-hint">Uttarakhand focus — Dehradun, Mussoorie, Rishikesh, Nainital, Tehri, Mukteshwar</span>
+            </label>
+            <label className="pl-field">
+              <span>5. Current Property / Land Status *</span>
+              <select
+                value={form.land_status}
+                onChange={(e) => set("land_status", e.target.value)}
+                required
+              >
+                <option value="">Select status…</option>
+                {LAND_STATUS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <fieldset className="pl-field pl-radios">
+              <legend>6. Estimated Project Budget *</legend>
+              {BUDGETS.map((b) => (
+                <label key={b} className="pl-radio">
+                  <input
+                    type="radio"
+                    name="budget"
+                    value={b}
+                    checked={form.budget === b}
+                    onChange={() => set("budget", b)}
+                  />
+                  <span>{b}</span>
+                </label>
+              ))}
+            </fieldset>
+            <label className="pl-field">
+              <span>7. Project Timeline *</span>
+              <select
+                value={form.timeline}
+                onChange={(e) => set("timeline", e.target.value)}
+                required
+              >
+                <option value="">When do you plan to start?…</option>
+                {TIMELINES.map((x) => (
+                  <option key={x} value={x}>
+                    {x}
                   </option>
                 ))}
               </select>
             </label>
             <label className="pl-field">
-              <span>Property or project name (optional)</span>
+              <span>8. Preferred Time Slot *</span>
               <input
-                value={form.property_name}
-                onChange={(e) => set("property_name", e.target.value)}
+                value={form.preferred_slot}
+                onChange={(e) => set("preferred_slot", e.target.value)}
+                placeholder="e.g. Tomorrow 4–6 PM, or Sat morning"
+                required
               />
-            </label>
-            <label className="pl-field">
-              <span>What are you trying to solve? (optional)</span>
-              <textarea
-                rows={3}
-                value={form.project_details}
-                onChange={(e) => set("project_details", e.target.value)}
-                placeholder="e.g. 40-key hill resort, rooms feel dated, want stronger arrival and F&B"
-              />
+              <span className="pl-hint">Preferred date / time window for a 15-minute Initial Property Assessment call</span>
             </label>
             <label className="pl-consent">
               <input
@@ -479,13 +570,13 @@ export default function ProjectLeadPage() {
                 onChange={(e) => set("consent", e.target.checked)}
               />
               <span>
-                WishNest / ArrowX may contact me about this project request. I understand this is
+                WishNest / ArrowX may contact me about this request on phone or WhatsApp. This is
                 not a sales offer of rooms and not a guarantee of editorial coverage.
               </span>
             </label>
             {error && <p className="pl-err">{error}</p>}
             <button type="submit" className="pl-btn pl-btn-lg pl-btn-block" disabled={busy}>
-              {busy ? "Sending…" : "Submit request"}
+              {busy ? "Sending…" : "Book 15-min assessment"}
             </button>
             <p className="pl-fine">
               By submitting you agree we may store this inquiry in our project CRM to respond to
@@ -695,7 +786,12 @@ const PL_CSS = `
 .pl-list{padding-left:1.1rem;color:var(--muted);margin:1rem 0 1.25rem}
 .pl-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 10px 32px rgba(20,32,28,.05)}
 .pl-field{display:block;margin-bottom:14px}
-.pl-field span{display:block;font-size:.82rem;font-weight:650;margin-bottom:6px}
+.pl-field span,.pl-field legend{display:block;font-size:.82rem;font-weight:650;margin-bottom:6px}
+.pl-hint{display:block!important;font-weight:400!important;font-size:.75rem!important;color:var(--muted);margin-top:6px}
+.pl-radios{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;background:#fafaf8}
+.pl-radios legend{padding:0 4px}
+.pl-radio{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.92rem;font-weight:400;cursor:pointer}
+.pl-radio input{width:auto}
 .pl-field input,.pl-field select,.pl-field textarea{width:100%;box-sizing:border-box;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fafaf8}
 .pl-field input:focus,.pl-field select:focus,.pl-field textarea:focus{outline:2px solid rgba(28,61,50,.25);border-color:var(--green)}
 .pl-consent{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted);margin:12px 0 16px}
