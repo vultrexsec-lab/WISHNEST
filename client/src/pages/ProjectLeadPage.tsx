@@ -17,7 +17,7 @@ function apiUrl(path: string) {
 }
 
 /** Campaign WhatsApp — user specified */
-const WA_NUMBER = "919199440961";
+const WA_NUMBER = "919406558643";
 
 const PROJECT_TYPES = [
   "Hotel / resort (new)",
