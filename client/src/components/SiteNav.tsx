@@ -34,6 +34,7 @@ const workLinks = [
       { label: "Second homes", href: "/advisory/second-homes" },
       { label: "Architecture", href: "/advisory/architecture" },
       { label: "Design value", href: "/advisory/design-value" },
+      { label: "Design packages", href: "/advisory/design-packages" },
       { label: "Satara survey", href: "/satara-survey" },
       { label: "Start a project", href: "/project" },
     ],

@@ -30,6 +30,7 @@ import ProjectLeadPage from "@/pages/ProjectLeadPage";
 import { AdvisoryLandingPage } from "@/pages/AdvisoryLandingPage";
 import ArrowXDesignValuePage, { ArrowXDesignValuePrivacyPage } from "@/pages/ArrowXDesignValuePage";
 import SataraSurveyPage from "@/pages/SataraSurveyPage";
+import DesignPackagesPage from "@/pages/DesignPackagesPage";
 import { RequestCallPage } from "@/pages/RequestCallPage";
 import { SubmitProjectPage } from "@/pages/SubmitProjectPage";
 import { EditorialStandardsPage } from "@/pages/EditorialStandardsPage";
@@ -127,6 +128,7 @@ function Router() {
         <Route path="/project" component={ProjectLeadPage} />
         <Route path="/satara-survey" component={SataraSurveyPage} />
         <Route path="/advisory/design-value/privacy" component={ArrowXDesignValuePrivacyPage} />
+        <Route path="/advisory/design-packages" component={DesignPackagesPage} />
         <Route path="/advisory/design-value" component={ArrowXDesignValuePage} />
         <Route path="/advisory/:topic" component={AdvisoryLandingPage} />
         <Route path="/advisory">{() => <Redirect to="/advisory/land" />}</Route>
