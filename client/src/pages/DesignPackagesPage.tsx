@@ -222,10 +222,11 @@ const PKG_CSS = `
 .pkg-top{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
 .pkg-top-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
 .pkg-brand{font-family:Georgia,serif;font-size:1.25rem;font-weight:500;color:var(--green);text-decoration:none;letter-spacing:-.01em}
-.pkg-hero{position:relative;min-height:420px;display:flex;align-items:flex-end;color:#f7f5ef;padding:0;overflow:hidden;background:#0e241c}
-.pkg-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pkg-hero-shade{position:absolute;inset:0;background:linear-gradient(to top,#0e241ce8 20%,#0e241c99 50%,#0e241c55 100%)}
-.pkg-hero-copy{position:relative;z-index:1;padding:72px 0 48px}
+.pkg-hero{position:relative;min-height:520px;display:flex;align-items:flex-end;color:#f7f5ef;padding:0;overflow:hidden;background:#0e241c}
+.pkg-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.pkg-hero-shade{position:absolute;inset:0;background:linear-gradient(to top,#0a1a14f0 0%,#0a1a14c0 35%,#0a1a1480 60%,#0a1a1430 100%)}
+.pkg-hero-copy{position:relative;z-index:1;padding:80px 0 52px;max-width:640px}
+.pkg-hero-copy h1{max-width:16ch}
 .pkg-eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:600;color:var(--gold);margin:0 0 .7rem}
 .pkg-hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.12;margin:0 0 1rem;max-width:18ch;letter-spacing:-.015em}
 .pkg-lede{max-width:36rem;margin:0 0 1.4rem;opacity:.9;font-size:1.02rem;line-height:1.5}
@@ -259,7 +260,9 @@ const PKG_CSS = `
 .pkg-ghost{background:transparent;color:#f7f5ef;border:1.5px solid rgba(247,245,239,.45)}
 .pkg-ghost:hover{background:rgba(255,255,255,.08)}
 @media(max-width:720px){
-  .pkg-hero{padding:40px 0 32px}
+  .pkg-hero{min-height:460px}
+  .pkg-hero-copy{padding:60px 0 40px}
+  .pkg-hero-copy h1{font-size:1.75rem}
   .pkg-card{padding:20px 16px}
   .pkg-cta{padding:28px 16px}
   .pkg-wrap{padding:0 16px}
