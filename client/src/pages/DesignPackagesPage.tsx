@@ -110,7 +110,7 @@ export default function DesignPackagesPage() {
         <div className="pkg-wrap pkg-top-inner">
           <Link href="/">
             <a className="pkg-brand">
-              WishNest <span>× ArrowX</span>
+              ArrowX
             </a>
           </Link>
           <a className="pkg-btn pkg-btn-sm" href={waUrl(baseMsg)} target="_blank" rel="noreferrer">
@@ -203,7 +203,7 @@ export default function DesignPackagesPage() {
 
       <footer className="pkg-foot">
         <div className="pkg-wrap">
-          <p>WishNest × ArrowX · Conceptual design packages · Not a construction or sales offer</p>
+          <p>ArrowX · Conceptual design packages · Not a construction or sales offer</p>
         </div>
       </footer>
     </div>
