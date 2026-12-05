@@ -120,7 +120,13 @@ export default function DesignPackagesPage() {
       </header>
 
       <section className="pkg-hero">
-        <div className="pkg-wrap">
+        <img
+          className="pkg-hero-bg"
+          src="/figmaAssets/image--infinity-pool-overlooking-misty-mountain-valleys-at-a-lux.png"
+          alt="Luxury infinity pool overlooking misty mountain valleys"
+        />
+        <div className="pkg-hero-shade" />
+        <div className="pkg-wrap pkg-hero-copy">
           <p className="pkg-eyebrow">ArrowX Design Packages</p>
           <h1>See what your land or property can become — starting at ₹11,000.</h1>
           <p className="pkg-lede">
@@ -216,8 +222,10 @@ const PKG_CSS = `
 .pkg-top{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
 .pkg-top-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
 .pkg-brand{font-family:Georgia,serif;font-size:1.25rem;font-weight:500;color:var(--green);text-decoration:none;letter-spacing:-.01em}
-.pkg-hero{background:linear-gradient(160deg,#0e241c 0%,#1a4a3a 45%,#0a1a14 100%);color:#f7f5ef;padding:64px 0 52px;position:relative;overflow:hidden}
-.pkg-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 90% 10%,rgba(201,169,110,.12),transparent 60%);pointer-events:none}
+.pkg-hero{position:relative;min-height:420px;display:flex;align-items:flex-end;color:#f7f5ef;padding:0;overflow:hidden;background:#0e241c}
+.pkg-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pkg-hero-shade{position:absolute;inset:0;background:linear-gradient(to top,#0e241ce8 20%,#0e241c99 50%,#0e241c55 100%)}
+.pkg-hero-copy{position:relative;z-index:1;padding:72px 0 48px}
 .pkg-eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:600;color:var(--gold);margin:0 0 .7rem}
 .pkg-hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.12;margin:0 0 1rem;max-width:18ch;letter-spacing:-.015em}
 .pkg-lede{max-width:36rem;margin:0 0 1.4rem;opacity:.9;font-size:1.02rem;line-height:1.5}
