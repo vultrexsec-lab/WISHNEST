@@ -259,18 +259,18 @@ export default function SataraSurveyPage() {
 
       {/* Hero */}
       <section className="ss-hero">
-        <img src="/surveys/satara-hero.png" alt="" className="ss-hero-bg" />
+        <img src="/surveys/greenvalley/golf-estate.png" alt="" className="ss-hero-bg" />
         <div className="ss-hero-shade" />
         <div className="ss-wrap ss-hero-copy">
           <p className="ss-eyebrow">Project brief</p>
           <h1>Green Valley Satara</h1>
           <p className="ss-lede">
-            A proposed <strong>330-acre</strong> hill township in Satara, Maharashtra, for clients
-            seeking nature, sport, wellness, privacy and community.
+            One destination. A lifetime of possibilities. A proposed <strong>330-acre</strong> integrated hill township in Satara, Maharashtra — luxury, nature, spirituality, culture and intelligent living.
           </p>
           <div className="ss-badges">
             <span>Satara, Maharashtra</span>
-            <span>Total Area 330 acres</span>
+            <span>330 Acres</span>
+            <span>Live · Work · Play · Retire Actively · Pray</span>
           </div>
         </div>
       </section>
@@ -292,11 +292,57 @@ export default function SataraSurveyPage() {
 
             <div className="ss-main">
               <section id="overview" className="ss-card">
-                <h2>Overview</h2>
+                <h2>The Central Vision</h2>
                 <p>
-                  Concept-stage research for professional partners. Responses from this survey help
-                  refine Phase 1 villa mix, pricing and partner outreach.
+                  Green Valley Satara is not simply a residential development, golf estate or resort.
+                  It is a destination designed around an entire way of life — integrating luxury, nature,
+                  spirituality, culture, healthcare, education, sustainability and emerging technologies.
                 </p>
+                <div className="ss-pillars">
+                  <div className="ss-pillar">
+                    <strong>Premium Lifestyle</strong>
+                    <span>100-acre golf, luxury villas, signature resort & wellness</span>
+                  </div>
+                  <div className="ss-pillar">
+                    <strong>Spiritual & Cultural</strong>
+                    <span>Iconic folded-hands mandir, Mall Road, theatre & community spaces</span>
+                  </div>
+                  <div className="ss-pillar">
+                    <strong>Intergenerational</strong>
+                    <span>Active senior living, healthcare, learning & skills</span>
+                  </div>
+                  <div className="ss-pillar">
+                    <strong>City of the Future</strong>
+                    <span>Smart infrastructure, automated farming, integrated command centre</span>
+                  </div>
+                </div>
+              </section>
+
+              <section className="ss-gallery">
+                <h2>The Vision in Images</h2>
+                <div className="ss-gallery-grid">
+                  <figure>
+                    <img src="/surveys/greenvalley/golf-estate.png" alt="Golf estate with luxury villas" />
+                    <figcaption>100-acre golf course & hillside villas</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="/surveys/greenvalley/resort.png" alt="Signature circular resort" />
+                    <figcaption>Signature destination resort</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="/surveys/greenvalley/mandir-exterior.png" alt="Folded-hands mandir at sunset" />
+                    <figcaption>Iconic folded-hands mandir</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="/surveys/greenvalley/mandir-interior.png" alt="Mandir interior with sacred light" />
+                    <figcaption>Sacred interior — sunlight between the hands</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="/surveys/greenvalley/villa.png" alt="Luxury hillside villa with infinity pool" />
+                    <figcaption>Luxury villa living</figcaption>
+                  </figure>
+                </div>
+                <p className="ss-note">Conceptual visualisations. Final design subject to approvals.</p>
               </section>
 
               <section id="phase1" className="ss-card">
@@ -339,15 +385,17 @@ export default function SataraSurveyPage() {
 
               <section id="vision" className="ss-card">
                 <h2>Wider Vision</h2>
-                <p>Future phases may include:</p>
+                <p>Beyond Phase 1, the township integrates:</p>
                 <ul className="ss-list">
-                  <li>Senior living</li>
-                  <li>Mall Road (dining / retail / culture)</li>
-                  <li>An AI and skills campus</li>
-                  <li>Healthcare</li>
-                  <li>Farm-to-table living</li>
+                  <li>Active senior living (6 acres) & community hospital</li>
+                  <li>Spiritual precinct (14 acres) with the iconic mandir</li>
+                  <li>Mall Road, theatre & amphitheatre (25 acres)</li>
+                  <li>Industry & skills campus (12 acres)</li>
+                  <li>High-tech farm-to-table (28 acres)</li>
+                  <li>Aviation & future mobility (3 acres)</li>
+                  <li>Integrated command centre for air, water, energy & safety</li>
                 </ul>
-                <p className="ss-note">Refined with market demand, including this survey.</p>
+                <p className="ss-note">Philosophy: Live. Work. Play. Retire actively. Pray.</p>
               </section>
 
               <section id="notes" className="ss-card ss-disclaimer-card">
@@ -718,6 +766,18 @@ const SS_CSS = `
 .ss-side a.on,.ss-side a:hover{background:var(--soft);color:var(--green)}
 .ss-main{display:flex;flex-direction:column;gap:16px}
 .ss-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+.ss-pillars{display:grid;gap:10px;margin-top:14px}
+@media(min-width:640px){.ss-pillars{grid-template-columns:1fr 1fr}}
+.ss-pillar{background:#f8f7f4;border-radius:10px;padding:12px 14px}
+.ss-pillar strong{display:block;color:var(--green);font-size:.95rem;margin-bottom:3px}
+.ss-pillar span{font-size:.82rem;color:var(--muted);line-height:1.4}
+.ss-gallery{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+.ss-gallery h2{font-family:Georgia,serif;font-weight:400;font-size:1.25rem;margin:0 0 14px;color:var(--green)}
+.ss-gallery-grid{display:grid;gap:12px}
+@media(min-width:700px){.ss-gallery-grid{grid-template-columns:1fr 1fr}}
+.ss-gallery-grid figure{margin:0}
+.ss-gallery-grid img{width:100%;height:220px;object-fit:cover;border-radius:12px;display:block}
+.ss-gallery-grid figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;padding:0 2px}
 .ss-card h2{font-family:Georgia,serif;font-weight:400;font-size:1.25rem;margin:0 0 12px;color:var(--green);letter-spacing:-.01em}
 .ss-metrics{display:grid;gap:12px}
 @media(min-width:640px){.ss-metrics{grid-template-columns:1fr 1fr}}
