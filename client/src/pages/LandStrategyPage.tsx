@@ -284,4 +284,3 @@ const LS_CSS = `
 .ls-submit{width:100%}
 @media(max-width:650px){.ls-root main,.ls-nav{padding:16px}.ls-choices{grid-template-columns:1fr}.ls-topics{grid-template-columns:1fr 1fr}.ls-hero{padding-top:20px}.ls-choice{padding:18px}}
 `;
-file_path=""/workspace/artifacts/wishnest/client/src/pages/LandStrategyPage.tsx"
