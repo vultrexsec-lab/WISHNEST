@@ -127,6 +127,7 @@ function Router() {
         <Route path="/privacy" component={PolicyPage} />
         <Route path="/invite" component={InviteLandingPage} />
         <Route path="/project" component={ProjectLeadPage} />
+        <Route path="/land-strategy">{() => { window.location.replace("/advisory/land-strategy"); return null; }}</Route>
         <Route path="/satara-survey" component={SataraSurveyPage} />
         <Route path="/advisory/design-value/privacy" component={ArrowXDesignValuePrivacyPage} />
         <Route path="/advisory/design-packages" component={DesignPackagesPage} />

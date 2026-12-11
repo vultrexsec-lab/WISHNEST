@@ -5,7 +5,7 @@
 import { FormEvent, useState } from "react";
 import { Link } from "wouter";
 
-const WA_DIGITS = "919406558643";
+const WA_DIGITS = "919199440961";
 
 function waUrl(text: string) {
   return `https://wa.me/${WA_DIGITS}?text=${encodeURIComponent(text)}`;
