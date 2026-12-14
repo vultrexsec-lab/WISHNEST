@@ -104,6 +104,16 @@ export default function HillHomePage() {
       });
       if (!res.ok) throw new Error("submit failed");
       setDone(true);
+      // After successful submit, open WhatsApp with pre-filled message
+      const text = [
+        "Hi, I filled the form for hill home design.",
+        `Name: ${fd.get("name")}`,
+        `Phone: ${fd.get("phone")}`,
+        `Location: ${fd.get("location")}`,
+        `Type: ${fd.get("project_type")}`,
+        `Budget: ${fd.get("budget")}`,
+      ].join("\n");
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     } catch {
       const text = [
         "Hi, I want to design / redesign a home in the hills.",
@@ -128,7 +138,7 @@ export default function HillHomePage() {
           <strong>HILL HOME DESIGN</strong>
           <small>Uttarakhand & Himachal · Architecture</small>
         </div>
-        <a className="hh-wa" href={`https://wa.me/${WA}`} target="_blank" rel="noopener">
+        <a className="hh-wa" href="#form" onClick={(e) => { e.preventDefault(); document.getElementById("form")?.scrollIntoView({ behavior: "smooth" }); }}>
           WhatsApp
         </a>
       </header>
