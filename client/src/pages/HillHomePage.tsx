@@ -296,4 +296,4 @@ const HH_CSS = `
 .hh-foot a{color:#24352c}
 @media(min-width:700px){.hh-cards{grid-template-columns:1fr 1fr 1fr}}
 `;
-file_path=""/workspace/artifacts/wishnest/client/src/pages/HillHomePage.tsx"
+file_path=""/workspace/artifacts/wishnest/client/src/pages/HillHomePage.tsx"// hill-home route force deploy 202612140343
