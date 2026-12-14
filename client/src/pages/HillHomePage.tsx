@@ -1,5 +1,5 @@
 /**
- * Hill Home Design — Delhi / NCR clients building in Uttarakhand & Himachal
+ * Second Home Design — architecture for a different kind of home
  * URL: /hill-home
  * Form-first landing for Meta ads. Submissions → /api/submissions
  */
@@ -71,7 +71,7 @@ export default function HillHomePage() {
     setErr("");
     const fd = new FormData(e.currentTarget);
     const payload = {
-      property_name: `Hill home — ${fd.get("location") || "Uttarakhand / Himachal"}`,
+      property_name: `Second home — ${fd.get("location") || "Uttarakhand / Himachal"}`,
       project_stage: String(fd.get("land_status") || "exploring"),
       property_type: String(fd.get("project_type") || "villa"),
       company_name: "",
@@ -90,7 +90,7 @@ export default function HillHomePage() {
         `Timeline: ${fd.get("timeline")}`,
         `Note: ${fd.get("note") || "—"}`,
       ].join(" | "),
-      review_focus: "Architecture design / redesign for hill home",
+      review_focus: "Architecture design / redesign for second home",
       consent_contact: true,
       consent_materials: true,
       source: "meta-ad-hill-home",
@@ -106,7 +106,7 @@ export default function HillHomePage() {
       setDone(true);
       // After successful submit, open WhatsApp with pre-filled message
       const text = [
-        "Hi, I filled the form for hill home design.",
+        "Hi, I filled the form for second home design.",
         `Name: ${fd.get("name")}`,
         `Phone: ${fd.get("phone")}`,
         `Location: ${fd.get("location")}`,
@@ -135,8 +135,8 @@ export default function HillHomePage() {
       <style>{HH_CSS}</style>
       <header className="hh-bar">
         <div>
-          <strong>HILL HOME DESIGN</strong>
-          <small>Uttarakhand & Himachal · Architecture</small>
+          <strong>SECOND HOME DESIGN</strong>
+          <small>Architecture for a place that feels different</small>
         </div>
         <a className="hh-wa" href="#form" onClick={(e) => { e.preventDefault(); document.getElementById("form")?.scrollIntoView({ behavior: "smooth" }); }}>
           WhatsApp
@@ -145,11 +145,11 @@ export default function HillHomePage() {
 
       <main>
         <section className="hh-hero">
-          <p className="hh-kicker">For Delhi, NCR and other cities</p>
-          <h1>Design your home in the hills — before you build the wrong thing.</h1>
+          <p className="hh-kicker">Second home · Not a generic house</p>
+          <h1>Design a second home worth living in — before you build the wrong thing.</h1>
           <p className="hh-lead">
-            We design new villas on plots and redesign existing homes in Uttarakhand and Himachal.
-            Tell us about your land. We will tell you if it is worth building — and how.
+            For someone with a dream to experience something different. Not a generic house.
+            Tell us about your land or property. We will help you decide what to build — and what to avoid.
           </p>
         </section>
 
@@ -252,8 +252,10 @@ export default function HillHomePage() {
           <h2>Who this is for</h2>
           <div className="hh-cards">
             <article>
-              <h3>Delhi & NCR families</h3>
-              <p>You want a real home in Mussoorie, Nainital, Shimla or Kasauli — not a generic builder villa.</p>
+              <h3>A different kind of home</h3>
+              <p>
+                For someone with a dream to experience something different — not a generic house.
+              </p>
             </article>
             <article>
               <h3>Plot owners</h3>
@@ -268,7 +270,7 @@ export default function HillHomePage() {
       </main>
 
       <footer className="hh-foot">
-        Hill Home Design · Architecture for Uttarakhand & Himachal ·{" "}
+        Second Home Design · Architecture that feels different ·{" "}
         <Link href="/advisory/land">ArrowX</Link>
       </footer>
     </div>
