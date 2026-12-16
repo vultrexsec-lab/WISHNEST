@@ -13,6 +13,37 @@ function apiUrl(path: string) {
   return API_BASE ? `${API_BASE}${path}` : path;
 }
 
+/** n8n production + test URLs (test works only while "Listen for test event" is on) */
+const N8N_URLS = [
+  "https://breezy-peony-968547.hostingersite.com/webhook/arrowx-form",
+  "https://breezy-peony-968547.hostingersite.com/webhook-test/arrowx-form",
+];
+
+async function postN8n(payload: object) {
+  const body = JSON.stringify(payload);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const results = await Promise.allSettled(
+      N8N_URLS.map((url) =>
+        fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body,
+          signal: ctrl.signal,
+          mode: "cors",
+        }),
+      ),
+    );
+    return results.some((r) => r.status === "fulfilled" && (r.value as Response).ok);
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+
 const LAND_UNITS = ["Acres", "Square Yards", "Square Feet", "Square Metres", "Hectares", "Bigha (local)"];
 
 const SPECIAL = [
@@ -198,39 +229,10 @@ export default function ArrowXLandFormPage() {
     }
 
     try {
-      // 1) n8n production webhook — drives Adora + WhatsApp routes
-      let webhookOk = false;
-      let webhookErr = "";
-      try {
-        const wh = await fetch(N8N_WEBHOOK, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(webhookPayload),
-        });
-        const whData = await wh.json().catch(() => ({}));
-        webhookOk = wh.ok;
-        if (!wh.ok) {
-          webhookErr =
-            typeof whData.detail === "string"
-              ? whData.detail
-              : `n8n proxy HTTP ${wh.status}`;
-          console.warn("n8n webhook", webhookErr);
-        }
-      } catch (whErr) {
-        webhookErr = whErr instanceof Error ? whErr.message : "webhook network error";
-        console.warn("n8n webhook failed", whErr);
-      }
-
-      // 2) WishNest CRM (files stored here)
+      // 1) WishNest CRM first (files + reference) — never wait on n8n
       const res = await fetch(apiUrl("/api/submissions"), { method: "POST", body });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        // If CRM fails but webhook succeeded, still treat as partial success
-        if (webhookOk) {
-          setDone("WEBHOOK-OK");
-          form.reset();
-          return;
-        }
         const msg =
           typeof data.detail === "string"
             ? data.detail
@@ -239,6 +241,14 @@ export default function ArrowXLandFormPage() {
               : data.message || "Could not submit. Please try again.";
         throw new Error(msg);
       }
+
+      // 2) n8n: hit production + test URL (test only receives while Listen is on)
+      // Max 8s — must not block the success screen
+      const webhookOk = await postN8n(webhookPayload);
+      if (!webhookOk) {
+        console.warn("n8n webhook did not accept (check Publish + Listen / Hostinger)");
+      }
+
       setDone(data.reference || "OK");
       form.reset();
     } catch (ex: unknown) {
