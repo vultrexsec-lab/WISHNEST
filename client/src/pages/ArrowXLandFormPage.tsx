@@ -22,21 +22,26 @@ const N8N_URLS = [
 async function postN8n(payload: object) {
   const body = JSON.stringify(payload);
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
+  const timer = setTimeout(() => ctrl.abort(), 10000);
   try {
     const results = await Promise.allSettled(
-      N8N_URLS.map((url) =>
-        fetch(url, {
+      N8N_URLS.map(async (url) => {
+        const res = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body,
           signal: ctrl.signal,
           mode: "cors",
-        }),
-      ),
+        });
+        const text = await res.text().catch(() => "");
+        console.log("[n8n]", url.includes("webhook-test") ? "TEST" : "PROD", res.status, text.slice(0, 180));
+        return res;
+      }),
     );
-    return results.some((r) => r.status === "fulfilled" && (r.value as Response).ok);
-  } catch {
+    // Any non-network response means n8n received the POST (even validation errors)
+    return results.some((r) => r.status === "fulfilled" && (r.value as Response).status > 0);
+  } catch (e) {
+    console.warn("[n8n] failed", e);
     return false;
   } finally {
     clearTimeout(timer);
@@ -170,28 +175,34 @@ export default function ArrowXLandFormPage() {
       .filter(Boolean)
       .join("\n");
 
-    // JSON payload for n8n Form Webhook (Validate → Adora → WhatsApp routes)
+    // n8n Validate requires: name, phone, service, ownership, location
+    const service = develop[0] || objective || "land-strategy-review";
     const webhookPayload = {
-      source: "unlock-land",
-      form: "arrowx-land",
       name,
       phone,
       email,
+      service,
       ownership,
+      location,
+      source: "unlock-land",
+      form: "arrowx-land",
       area,
       unit,
-      location,
       maps,
       terrain,
       special,
+      special_features: special.join(", "),
       contour,
       develop,
+      development: develop.join(", "),
       styles,
+      style: styles.join(", "),
       objective,
       budget,
       timeline,
       vision,
       details,
+      message: details,
       files: {
         naksha: fileNames(form, "naksha"),
         contour: fileNames(form, "contour_file"),
