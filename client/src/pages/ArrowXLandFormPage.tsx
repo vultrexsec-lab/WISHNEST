@@ -139,6 +139,39 @@ export default function ArrowXLandFormPage() {
       .filter(Boolean)
       .join("\n");
 
+    // JSON payload for n8n Form Webhook (Validate → Adora → WhatsApp routes)
+    const webhookPayload = {
+      source: "unlock-land",
+      form: "arrowx-land",
+      name,
+      phone,
+      email,
+      ownership,
+      area,
+      unit,
+      location,
+      maps,
+      terrain,
+      special,
+      contour,
+      develop,
+      styles,
+      objective,
+      budget,
+      timeline,
+      vision,
+      details,
+      files: {
+        naksha: fileNames(form, "naksha"),
+        contour: fileNames(form, "contour_file"),
+        site_media: fileNames(form, "site_media"),
+        references: fileNames(form, "references"),
+      },
+      submitted_at: new Date().toISOString(),
+      page_url: typeof window !== "undefined" ? window.location.href : "https://wishnest.info/unlock-land",
+    };
+
+    // Files + CRM row on WishNest backend
     const body = new FormData();
     body.append("property_name", `ARROWX land — ${location || "Untitled site"}`.slice(0, 255));
     body.append("project_stage", "upcoming");
@@ -165,9 +198,32 @@ export default function ArrowXLandFormPage() {
     }
 
     try {
+      // 1) n8n production webhook — drives Adora + WhatsApp routes
+      let webhookOk = false;
+      try {
+        const wh = await fetch(N8N_WEBHOOK, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(webhookPayload),
+        });
+        webhookOk = wh.ok;
+        if (!wh.ok) {
+          console.warn("n8n webhook status", wh.status);
+        }
+      } catch (whErr) {
+        console.warn("n8n webhook failed", whErr);
+      }
+
+      // 2) WishNest CRM (files stored here)
       const res = await fetch(apiUrl("/api/submissions"), { method: "POST", body });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
+        // If CRM fails but webhook succeeded, still treat as partial success
+        if (webhookOk) {
+          setDone("WEBHOOK-OK");
+          form.reset();
+          return;
+        }
         const msg =
           typeof data.detail === "string"
             ? data.detail
