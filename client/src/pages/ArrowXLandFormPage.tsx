@@ -200,17 +200,24 @@ export default function ArrowXLandFormPage() {
     try {
       // 1) n8n production webhook — drives Adora + WhatsApp routes
       let webhookOk = false;
+      let webhookErr = "";
       try {
         const wh = await fetch(N8N_WEBHOOK, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(webhookPayload),
         });
+        const whData = await wh.json().catch(() => ({}));
         webhookOk = wh.ok;
         if (!wh.ok) {
-          console.warn("n8n webhook status", wh.status);
+          webhookErr =
+            typeof whData.detail === "string"
+              ? whData.detail
+              : `n8n proxy HTTP ${wh.status}`;
+          console.warn("n8n webhook", webhookErr);
         }
       } catch (whErr) {
+        webhookErr = whErr instanceof Error ? whErr.message : "webhook network error";
         console.warn("n8n webhook failed", whErr);
       }
 
