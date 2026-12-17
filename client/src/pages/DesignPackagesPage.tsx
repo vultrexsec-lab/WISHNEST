@@ -4,10 +4,38 @@
  * Deliverables aligned with client brief + sample project (Resort-Village Retreat style).
  * Route: /advisory/design-packages
  */
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 
 const WA_DIGITS = "919406558643";
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || "").replace(
+  /\/$/,
+  "",
+);
+function apiUrl(path: string) {
+  return API_BASE ? `${API_BASE}${path}` : path;
+}
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
+  }
+}
+
+function loadRazorpayScript(): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (window.Razorpay) {
+      resolve();
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = "https://checkout.razorpay.com/v1/checkout.js";
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error("Could not load Razorpay checkout"));
+    document.body.appendChild(s);
+  });
+}
 
 const ALLOWED_UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
 
