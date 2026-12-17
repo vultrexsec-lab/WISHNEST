@@ -257,15 +257,29 @@ export default function SataraSurveyPage() {
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="ss-hero">
-        <img src="/surveys/greenvalley/golf-estate.png" alt="" className="ss-hero-bg" />
-        <div className="ss-hero-shade" />
-        <div className="ss-wrap ss-hero-copy">
+      {/* Hero — full video only (no overlay) */}
+      <section className="ss-hero-video" aria-label="Green Valley Satara film">
+        <div className="ss-video-shell">
+          <iframe
+            title="Green Valley Satara"
+            src="https://www.youtube.com/embed/VAsHP_9Su3I?autoplay=1&mute=1&loop=1&playlist=VAsHP_9Su3I&controls=1&playsinline=1&rel=0&modestbranding=1"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            loading="eager"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+      </section>
+
+      {/* Title block under video */}
+      <section className="ss-hero-intro">
+        <div className="ss-wrap">
           <p className="ss-eyebrow">Project brief</p>
           <h1>Green Valley Satara</h1>
           <p className="ss-lede">
-            One destination. A lifetime of possibilities. A proposed <strong>330-acre</strong> integrated hill township in Satara, Maharashtra — luxury, nature, spirituality, culture and intelligent living.
+            One destination. A lifetime of possibilities. A proposed <strong>330-acre</strong> integrated
+            hill township in Satara, Maharashtra — luxury, nature, spirituality, culture and intelligent
+            living.
           </p>
           <div className="ss-badges">
             <span>Satara, Maharashtra</span>
@@ -748,6 +762,18 @@ const SS_CSS = `
 .ss-top-progress{display:flex;align-items:center;gap:10px;font-size:.75rem;opacity:.8;min-width:90px}
 .ss-bar{width:64px;height:3px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
 .ss-bar div{height:100%;background:var(--gold)}
+.ss-hero-video{background:#0a0c0b;width:100%;display:flex;justify-content:center;align-items:center}
+.ss-video-shell{position:relative;width:100%;max-width:480px;aspect-ratio:9/16;max-height:min(88vh,900px);margin:0 auto;background:#000;overflow:hidden}
+.ss-video-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.ss-hero-intro{background:var(--paper,#f6f4ef);padding:28px 0 8px;color:var(--ink,#1a2e24)}
+.ss-hero-intro h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2rem,5vw,3rem);margin:0 0 .6rem;line-height:1.08;letter-spacing:-.02em}
+@media(min-width:768px){
+  .ss-hero-video{padding:12px 0 0}
+  .ss-video-shell{max-width:420px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+}
+@media(min-width:1100px){
+  .ss-video-shell{max-width:460px}
+}
 .ss-hero{position:relative;min-height:320px;display:flex;align-items:flex-end;color:#f8f6f1;overflow:hidden}
 .ss-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ss-hero-shade{position:absolute;inset:0;background:linear-gradient(to top,#0e241ce8 15%,#0e241c66 55%,transparent)}
@@ -824,6 +850,8 @@ const SS_CSS = `
   .ss-top-inner{height:auto;flex-wrap:wrap;padding:12px 0;gap:10px}
   .ss-tabs{order:3;width:100%;justify-content:center}
   .ss-hero{min-height:240px}
+  .ss-video-shell{max-width:100%;max-height:min(92vh,820px);border-radius:0}
+  .ss-hero-intro{padding:20px 0 4px}
   .ss-cta-bar{flex-direction:column;align-items:flex-start}
   .ss-wrap{padding:0 16px}
 }
