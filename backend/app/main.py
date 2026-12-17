@@ -501,7 +501,7 @@ def _sync_schema() -> None:
                 log.warning("USE table create skipped: %s", ue)
         conn.commit()
 
-        
+        try:
             conn.execute(text("""
                 CREATE TABLE IF NOT EXISTS landing_survey_responses (
                     id UUID PRIMARY KEY,
@@ -528,8 +528,10 @@ def _sync_schema() -> None:
             conn.execute(text(
                 "CREATE INDEX IF NOT EXISTS ix_landing_survey_email ON landing_survey_responses (email)"
             ))
-
+            conn.commit()
             log.info("Schema sync: media_blobs + hospitality_submissions + landing_survey_responses present.")
+        except Exception as survey_exc:
+            log.warning("landing_survey_responses sync skipped: %s", survey_exc)
 
     except Exception as exc:
         # Log but don't crash — the articles table may not exist yet on a
