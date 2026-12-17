@@ -15,6 +15,7 @@ from app.routers import approve, articles, auth, image_proxy, newsletter, resear
 from app.routers import use_engine as use_engine_router
 from app.routers import scheduler as scheduler_router
 from app.routers import webhooks
+from app.routers import payments
 from app.models import automation  # noqa: F401 ensures settings table metadata is loaded
 from app.models import media_blob  # noqa: F401 ensures media_blobs table metadata is loaded
 from app.models import submission  # noqa: F401 ensures hospitality_submissions tables are loaded
@@ -591,6 +592,7 @@ app.include_router(approve.router)
 app.include_router(newsletter.router)
 app.include_router(submissions.router)
 app.include_router(webhooks.router)
+app.include_router(payments.router)
 app.include_router(surveys.router)  # landing survey routes active (satara-survey)
 app.include_router(scheduler_router.router)
 app.include_router(vision.router)

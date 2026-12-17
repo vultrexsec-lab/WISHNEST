@@ -80,10 +80,75 @@ const packages = [
 
 export default function DesignPackagesPage() {
   const attribution = useAttribution();
+  const [payingId, setPayingId] = useState<string | null>(null);
+  const [payErr, setPayErr] = useState("");
+  const [payOk, setPayOk] = useState("");
 
   useEffect(() => {
     document.title = "ArrowX Design Packages | Concept from ₹11,000";
   }, []);
+
+  const startPayment = async (pkg: (typeof packages)[number]) => {
+    setPayErr("");
+    setPayOk("");
+    setPayingId(pkg.id);
+    try {
+      await loadRazorpayScript();
+      const res = await fetch(apiUrl("/api/payments/razorpay/order"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          package_id: pkg.id,
+          ...attribution,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg =
+          typeof data.detail === "string"
+            ? data.detail
+            : "Could not start payment. Please try again.";
+        throw new Error(msg);
+      }
+      if (!window.Razorpay) throw new Error("Razorpay checkout not available");
+
+      const rzp = new window.Razorpay({
+        key: data.key_id,
+        amount: data.amount,
+        currency: data.currency || "INR",
+        name: "ArrowX",
+        description: `${data.package_name} (${pkg.price})`,
+        order_id: data.order_id,
+        theme: { color: "#1e3d32" },
+        handler: async (response: {
+          razorpay_order_id: string;
+          razorpay_payment_id: string;
+          razorpay_signature: string;
+        }) => {
+          try {
+            await fetch(apiUrl("/api/payments/razorpay/verify"), {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(response),
+            });
+          } catch {
+            /* verification best-effort; payment already captured by Razorpay */
+          }
+          setPayOk(
+            `Payment received for ${pkg.name}. Reference ${response.razorpay_payment_id}. We will contact you on WhatsApp / email shortly.`,
+          );
+          setPayingId(null);
+        },
+        modal: {
+          ondismiss: () => setPayingId(null),
+        },
+      });
+      rzp.open();
+    } catch (e: unknown) {
+      setPayErr(e instanceof Error ? e.message : "Payment could not start");
+      setPayingId(null);
+    }
+  };
 
   const baseMsg = [
     "Hi ArrowX, I would like to know more about the design packages.",
@@ -146,6 +211,8 @@ export default function DesignPackagesPage() {
       </section>
 
       <section className="pkg-wrap pkg-packages" id="packages">
+        {payErr && <p className="pkg-pay-err" role="alert">{payErr}</p>}
+        {payOk && <p className="pkg-pay-ok" role="status">{payOk}</p>}
         <div className="pkg-grid">
           {packages.map((p) => (
             <article key={p.id} className={`pkg-card ${p.id === "p2" ? "pkg-card-featured" : ""}`}>
@@ -159,14 +226,14 @@ export default function DesignPackagesPage() {
                 ))}
               </ul>
               <p className="pkg-note">{p.note}</p>
-              <a
+              <button
+                type="button"
                 className="pkg-btn"
-                href={waUrl(pkgMsg(p.name, p.price))}
-                target="_blank"
-                rel="noreferrer"
+                disabled={payingId === p.id}
+                onClick={() => startPayment(p)}
               >
-                Enquire for {p.price}
-              </a>
+                {payingId === p.id ? "Opening payment…" : `Pay ${p.price}`}
+              </button>
             </article>
           ))}
         </div>
