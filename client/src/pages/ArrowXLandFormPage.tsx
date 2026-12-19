@@ -262,6 +262,19 @@ export default function ArrowXLandFormPage() {
 
       setDone(data.reference || "OK");
       form.reset();
+
+      // Redirect to WhatsApp with form summary
+      const waText = [
+        "Hi ArrowX, I filled the land form.",
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Location: ${location}`,
+        `Area: ${area} ${unit}`,
+        `Want to develop: ${develop.join(", ") || "—"}`,
+        `Budget: ${budget}`,
+        `Timeline: ${timeline}`,
+      ].join("\n");
+      window.open(`https://wa.me/919406558643?text=${encodeURIComponent(waText)}`, "_blank", "noopener");
     } catch (ex: unknown) {
       setErr(ex instanceof Error ? ex.message : "Could not submit");
     } finally {
