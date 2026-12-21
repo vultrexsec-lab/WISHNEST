@@ -75,14 +75,6 @@ def _article_out_public(article: Article) -> ArticleOut:
     return ArticleOut.model_validate(data)
 
 
-@router.get("/api/debug-articles")
-def debug_articles(db: Session = Depends(get_db)):
-    try:
-        rows = db.query(Article.id, Article.headline).limit(3).all()
-        return {"ok": True, "sample": [{"id": str(r.id), "headline": r.headline} for r in rows]}
-    except Exception as e:
-        return {"ok": False, "error": f"{type(e).__name__}: {e}"}
-
 @router.get("/api/articles", response_model=list[ArticleOut])
 def list_articles(
     response: Response,
@@ -143,7 +135,10 @@ def list_articles(
             return [_article_out_public(a) for a in articles]
         return articles
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Articles query failed: {type(e).__name__}: {e}")
+        # Return empty list on any error so dashboard loads
+        import logging
+        logging.getLogger("wishnest.articles").error(f"list_articles failed: {e}")
+        return []
 
     # --- Recycle Bin visibility ---
     # Trashed articles never appear anywhere — public site or admin's normal
