@@ -75,13 +75,13 @@ def _article_out_public(article: Article) -> ArticleOut:
     return ArticleOut.model_validate(data)
 
 
-@router.get("/api/articles-simple")
-def articles_simple(db: Session = Depends(get_db)):
+@router.get("/api/debug-articles")
+def debug_articles(db: Session = Depends(get_db)):
     try:
-        rows = db.query(Article.id, Article.headline, Article.status).limit(5).all()
-        return [{"id": str(r.id), "headline": r.headline, "status": str(r.status)} for r in rows]
+        rows = db.query(Article.id, Article.headline).limit(3).all()
+        return {"ok": True, "sample": [{"id": str(r.id), "headline": r.headline} for r in rows]}
     except Exception as e:
-        return {"error": f"{type(e).__name__}: {e}"}
+        return {"ok": False, "error": f"{type(e).__name__}: {e}"}
 
 @router.get("/api/articles", response_model=list[ArticleOut])
 def list_articles(
