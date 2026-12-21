@@ -543,11 +543,23 @@ def _sync_schema() -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Sync schema, start the weekly scheduler on boot; stop it on shutdown."""
-    _sync_schema()
-    from app.services import scheduler_service
-    scheduler_service.start_scheduler()
+    try:
+        _sync_schema()
+    except Exception as e:
+        import logging
+        logging.getLogger("wishnest").warning("Schema sync failed (continuing): %s", e)
+    try:
+        from app.services import scheduler_service
+        scheduler_service.start_scheduler()
+    except Exception as e:
+        import logging
+        logging.getLogger("wishnest").warning("Scheduler start failed (continuing): %s", e)
     yield
-    scheduler_service.stop_scheduler()
+    try:
+        from app.services import scheduler_service
+        scheduler_service.stop_scheduler()
+    except Exception:
+        pass
 
 
 app = FastAPI(
