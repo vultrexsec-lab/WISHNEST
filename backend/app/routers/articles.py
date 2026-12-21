@@ -87,7 +87,55 @@ def list_articles(
 ):
     response.headers.update(_NO_STORE_HEADERS)
 
-    query = db.query(Article)
+    try:
+        query = db.query(Article)
+
+        # --- Recycle Bin visibility ---
+        if trash:
+            if not admin:
+                raise HTTPException(status_code=403, detail="Admin access required to view the Recycle Bin.")
+            query = query.filter(Article.is_trash.is_(True))
+        else:
+            query = query.filter(Article.is_trash.is_(False))
+
+            if admin:
+                if status is not None:
+                    query = query.filter(Article.status == status)
+            else:
+                if status is not None and status in PUBLIC_STATUSES:
+                    query = query.filter(Article.status == status)
+                else:
+                    query = query.filter(Article.status.in_(PUBLIC_STATUSES))
+
+        if category:
+            query = query.filter(Article.category == category)
+
+        if search:
+            term = f"%{search.strip()}%"
+            query = query.filter(
+                or_(
+                    Article.headline.ilike(term),
+                    Article.subtitle.ilike(term),
+                    Article.location.ilike(term),
+                    Article.focus_keyword.ilike(term),
+                    Article.executive_summary.ilike(term),
+                )
+            )
+
+        articles = query.order_by(Article.created_at.desc()).all()
+        for a in articles:
+            if a.section_image_urls:
+                a.section_image_urls = [
+                    u for u in a.section_image_urls
+                    if isinstance(u, str) and (
+                        u.startswith("http://") or u.startswith("https://")
+                    )
+                ]
+        if not admin:
+            return [_article_out_public(a) for a in articles]
+        return articles
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Articles query failed: {type(e).__name__}: {e}")
 
     # --- Recycle Bin visibility ---
     # Trashed articles never appear anywhere — public site or admin's normal
