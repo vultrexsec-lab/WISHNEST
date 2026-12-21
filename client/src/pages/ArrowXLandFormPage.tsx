@@ -238,7 +238,7 @@ export default function ArrowXLandFormPage() {
       Array.from(input.files).forEach((f) => body.append("files", f));
     }
 
-    // Open WhatsApp immediately (before any await) so the browser does not block the popup
+    // Open WhatsApp immediately, then show success — never wait on network
     const waText = [
       "Hi ArrowX, I filled the land form.",
       `Name: ${name}`,
@@ -251,29 +251,22 @@ export default function ArrowXLandFormPage() {
     ].join("\n");
     window.open(`https://wa.me/919406558643?text=${encodeURIComponent(waText)}`, "_blank", "noopener");
 
-    try {
-      // CRM in background with 10s timeout — do not block UI
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 10000);
-      let reference = "OK";
-      try {
-        const res = await fetch(apiUrl("/api/submissions"), { method: "POST", body, signal: ctrl.signal });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok) reference = data.reference || "OK";
-      } catch (e) {
-        console.warn("CRM timeout or failed", e);
-      } finally {
-        clearTimeout(timer);
-      }
+    setDone("OK");
+    setBusy(false);
+    form.reset();
 
-      void postN8n(webhookPayload);
-      setDone(reference);
-      form.reset();
-    } catch (ex: unknown) {
-      setErr(ex instanceof Error ? ex.message : "Could not submit");
-    } finally {
-      setBusy(false);
-    }
+    // Background: CRM + n8n (do not await)
+    void (async () => {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 10000);
+        await fetch(apiUrl("/api/submissions"), { method: "POST", body, signal: ctrl.signal }).catch(() => {});
+        clearTimeout(timer);
+        void postN8n(webhookPayload);
+      } catch {
+        /* ignore */
+      }
+    })();
   };
 
   return (
