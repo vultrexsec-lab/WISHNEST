@@ -75,6 +75,10 @@ def _article_out_public(article: Article) -> ArticleOut:
     return ArticleOut.model_validate(data)
 
 
+@router.get("/api/articles/ping")
+def articles_ping():
+    return {"ok": True, "ts": "articles-router-live"}
+
 @router.get("/api/articles", response_model=list[ArticleOut])
 def list_articles(
     response: Response,
