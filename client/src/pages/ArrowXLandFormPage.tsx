@@ -115,6 +115,12 @@ const TIMELINES = [
   "Currently exploring possibilities",
 ];
 
+function fileNames(form: HTMLFormElement, name: string): string[] {
+  const input = form.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+  if (!input?.files) return [];
+  return Array.from(input.files).map((f) => f.name);
+}
+
 function checkedValues(form: HTMLFormElement, name: string): string[] {
   return Array.from(form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)).map(
     (el) => el.value,
