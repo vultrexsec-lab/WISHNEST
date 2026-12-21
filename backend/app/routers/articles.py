@@ -75,11 +75,11 @@ def _article_out_public(article: Article) -> ArticleOut:
     return ArticleOut.model_validate(data)
 
 
-@router.get("/api/articles-count")
-def articles_count(db: Session = Depends(get_db)):
+@router.get("/api/articles-simple")
+def articles_simple(db: Session = Depends(get_db)):
     try:
-        n = db.query(Article).count()
-        return {"count": n}
+        rows = db.query(Article.id, Article.headline, Article.status).limit(5).all()
+        return [{"id": str(r.id), "headline": r.headline, "status": str(r.status)} for r in rows]
     except Exception as e:
         return {"error": f"{type(e).__name__}: {e}"}
 
