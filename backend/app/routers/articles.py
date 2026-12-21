@@ -75,9 +75,13 @@ def _article_out_public(article: Article) -> ArticleOut:
     return ArticleOut.model_validate(data)
 
 
-@router.get("/api/articles/ping")
-def articles_ping():
-    return {"ok": True, "ts": "articles-router-live"}
+@router.get("/api/articles-count")
+def articles_count(db: Session = Depends(get_db)):
+    try:
+        n = db.query(Article).count()
+        return {"count": n}
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
 
 @router.get("/api/articles", response_model=list[ArticleOut])
 def list_articles(
