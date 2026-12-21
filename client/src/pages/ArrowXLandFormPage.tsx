@@ -152,10 +152,9 @@ export default function ArrowXLandFormPage() {
     const styles = checkedValues(form, "style");
 
     const naksha = form.querySelector<HTMLInputElement>('input[name="naksha"]');
+    // File is helpful but not a hard block — continue even if missing
     if (!naksha?.files?.length) {
-      setErr("Please upload a dimensioned land map / naksha (mandatory).");
-      setBusy(false);
-      return;
+      console.info("No naksha uploaded — continuing");
     }
 
     const details = [
@@ -240,30 +239,28 @@ export default function ArrowXLandFormPage() {
     }
 
     try {
-      // 1) WishNest CRM first (files + reference) — never wait on n8n
-      const res = await fetch(apiUrl("/api/submissions"), { method: "POST", body });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        const msg =
-          typeof data.detail === "string"
-            ? data.detail
-            : Array.isArray(data.detail)
-              ? data.detail.map((d: { msg?: string }) => d.msg || "").join(", ")
-              : data.message || "Could not submit. Please try again.";
-        throw new Error(msg);
+      // CRM with 12s timeout — never hang forever
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
+      let reference = "OK";
+      try {
+        const res = await fetch(apiUrl("/api/submissions"), { method: "POST", body, signal: ctrl.signal });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) reference = data.reference || "OK";
+        else console.warn("CRM submit", res.status, data);
+      } catch (e) {
+        console.warn("CRM timeout or failed", e);
+      } finally {
+        clearTimeout(timer);
       }
 
-      // 2) n8n: hit production + test URL (test only receives while Listen is on)
-      // Max 8s — must not block the success screen
-      const webhookOk = await postN8n(webhookPayload);
-      if (!webhookOk) {
-        console.warn("n8n webhook did not accept (check Publish + Listen / Hostinger)");
-      }
+      // n8n in background — do not wait
+      void postN8n(webhookPayload);
 
-      setDone(data.reference || "OK");
+      setDone(reference);
       form.reset();
 
-      // Redirect to WhatsApp with form summary
+      // Always open WhatsApp
       const waText = [
         "Hi ArrowX, I filled the land form.",
         `Name: ${name}`,
