@@ -25,14 +25,14 @@ const readLinks = [
 const workLinks = [
   { label: "Reimagined™", href: "/reimagined" },
   {
-    label: "ArrowX",
+    label: "Advisory",
     href: "/advisory/land",
     children: [
       { label: "Land potential", href: "/advisory/land" },
       { label: "Hospitality", href: "/advisory/hospitality" },
       { label: "Reimagined™", href: "/advisory/reimagined" },
       { label: "Second homes", href: "/advisory/second-homes" },
-      { label: "Architecture", href: "/advisory/architecture" },
+      { label: "Architecture", href: "/architecture" },
       { label: "Design value", href: "/advisory/design-value" },
       { label: "Design packages", href: "/advisory/design-packages" },
       { label: "Land strategy", href: "/advisory/land-strategy" },

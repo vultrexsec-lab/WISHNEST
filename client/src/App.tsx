@@ -133,6 +133,7 @@ function Router() {
         <Route path="/land-strategy" component={LandStrategyPage} />
         <Route path="/hill-home" component={HillHomePage} />
         <Route path="/unlock-land" component={ArrowXLandFormPage} />
+        <Route path="/arrowx">{() => <Redirect to="/architecture" />}</Route>
         <Route path="/architecture" component={ArrowXSitePage} />
         <Route path="/satara-survey" component={SataraSurveyPage} />
         <Route path="/advisory/design-value/privacy" component={ArrowXDesignValuePrivacyPage} />
