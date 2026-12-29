@@ -36,7 +36,7 @@ export default function ArrowXSitePage() {
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#F5F2EB]/90 backdrop-blur border-b border-[#171A18]/10">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/arrowx" className="text-xl tracking-[0.2em] font-serif">
+          <Link href="/architecture" className="text-xl tracking-[0.2em] font-serif">
             ARROW X
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm tracking-wide">
