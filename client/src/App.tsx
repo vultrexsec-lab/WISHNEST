@@ -33,7 +33,7 @@ import SataraSurveyPage from "@/pages/SataraSurveyPage";
 import DesignPackagesPage from "@/pages/DesignPackagesPage";
 import LandStrategyPage from "@/pages/LandStrategyPage";
 import HillHomePage from "@/pages/HillHomePage";
-import ArrowXLandFormPage from "@/pages/ArrowXLandFormPage";
+import ArrowXSitePage from "@/pages/ArrowXSitePage";
 import { RequestCallPage } from "@/pages/RequestCallPage";
 import { SubmitProjectPage } from "@/pages/SubmitProjectPage";
 import { EditorialStandardsPage } from "@/pages/EditorialStandardsPage";
@@ -132,6 +132,7 @@ function Router() {
         <Route path="/land-strategy" component={LandStrategyPage} />
         <Route path="/hill-home" component={HillHomePage} />
         <Route path="/unlock-land" component={ArrowXLandFormPage} />
+        <Route path="/arrowx" component={ArrowXSitePage} />
         <Route path="/satara-survey" component={SataraSurveyPage} />
         <Route path="/advisory/design-value/privacy" component={ArrowXDesignValuePrivacyPage} />
         <Route path="/advisory/design-packages" component={DesignPackagesPage} />
