@@ -37,7 +37,7 @@ export default function ArrowXSitePage() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#F5F2EB]/90 backdrop-blur border-b border-[#171A18]/10">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/architecture" className="text-xl tracking-[0.2em] font-serif">
-            ARROW X
+            ARCHITECTURE
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm tracking-wide">
             <a href="#studio" className="hover:text-[#C5A47B]">Studio</a>
@@ -224,8 +224,8 @@ export default function ArrowXSitePage() {
       <footer className="bg-[#171A18] text-[#F5F2EB]/70 py-12 px-4 text-sm">
         <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
           <div>
-            <p className="text-[#F5F2EB] tracking-[0.2em] mb-2">ARROW X</p>
-            <p>Architecture & Land Intelligence</p>
+            <p className="text-[#F5F2EB] tracking-[0.2em] mb-2">ARCHITECTURE</p>
+            <p>ArrowX · Land Intelligence</p>
             <p className="mt-2">Delhi · Dehradun · Mumbai</p>
           </div>
           <div>

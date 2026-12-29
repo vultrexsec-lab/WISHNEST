@@ -33,6 +33,7 @@ import SataraSurveyPage from "@/pages/SataraSurveyPage";
 import DesignPackagesPage from "@/pages/DesignPackagesPage";
 import LandStrategyPage from "@/pages/LandStrategyPage";
 import HillHomePage from "@/pages/HillHomePage";
+import ArrowXLandFormPage from "@/pages/ArrowXLandFormPage";
 import ArrowXSitePage from "@/pages/ArrowXSitePage";
 import { RequestCallPage } from "@/pages/RequestCallPage";
 import { SubmitProjectPage } from "@/pages/SubmitProjectPage";
