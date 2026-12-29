@@ -103,8 +103,12 @@ export default function ArrowXSitePage() {
               We explore architecture that responds to people, places and possibilities.
             </p>
           </div>
-          <div className="aspect-[4/3] bg-[#171A18] rounded-sm flex items-center justify-center text-[#C5A47B] text-sm tracking-widest">
-            ARCHITECTURAL PHOTOGRAPHY
+          <div className="aspect-[4/3] rounded-sm overflow-hidden">
+            <img
+              src="/arrowx-hill-home.jpg"
+              alt="Hill architecture — modern stone residence overlooking mountains"
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
       </section>
