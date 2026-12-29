@@ -160,13 +160,19 @@ export default function ArrowXSitePage() {
         <h2 className="font-serif text-3xl md:text-4xl mb-12">ARCHITECTURE WITH A POINT OF VIEW.</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {[
-            { n: "Himalayan Heights", l: "Ramgarh", s: "Residential" },
-            { n: "Evaya", l: "Kasauli", s: "Retreat" },
-            { n: "Satara Destination", l: "Maharashtra", s: "Development" },
+            { n: "Himalayan Heights", l: "Ramgarh", s: "Residential", img: "/arrowx-hill-home.jpg" },
+            { n: "Evaya", l: "Kasauli", s: "Retreat", img: "/project-evaya.jpg" },
+            { n: "Satara Destination", l: "Maharashtra", s: "Development", img: "/project-satara.jpg" },
           ].map((p) => (
             <div key={p.n} className="group">
-              <div className="aspect-[3/2] bg-[#202923] mb-4 flex items-end p-4">
-                <span className="text-[#C5A47B] text-xs tracking-widest">{p.s.toUpperCase()}</span>
+              <div className="aspect-[3/2] mb-4 relative overflow-hidden rounded-sm">
+                <img
+                  src={p.img}
+                  alt={`${p.n} — ${p.l}`}
+                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-4 text-[#C5A47B] text-xs tracking-widest">{p.s.toUpperCase()}</span>
               </div>
               <h3 className="font-serif text-xl">{p.n}</h3>
               <p className="text-sm text-[#535952]">{p.l}</p>
