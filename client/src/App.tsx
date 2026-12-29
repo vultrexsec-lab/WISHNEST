@@ -130,6 +130,7 @@ function Router() {
         <Route path="/privacy" component={PolicyPage} />
         <Route path="/invite" component={InviteLandingPage} />
         <Route path="/project" component={ProjectLeadPage} />
+        <Route path="/discuss-your-project">{() => <Redirect to="/project" />}</Route>
         <Route path="/land-strategy" component={LandStrategyPage} />
         <Route path="/hill-home" component={HillHomePage} />
         <Route path="/unlock-land" component={ArrowXLandFormPage} />

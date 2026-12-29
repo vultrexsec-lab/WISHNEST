@@ -44,7 +44,7 @@ export default function ArrowXSitePage() {
             <a href="#expertise" className="hover:text-[#C5A47B]">Expertise</a>
             <a href="#projects" className="hover:text-[#C5A47B]">Projects</a>
             <a href="#intelligence" className="hover:text-[#C5A47B]">Intelligence</a>
-            <Link href="/discuss-your-project" className="bg-[#171A18] text-[#F5F2EB] px-4 py-2 text-xs tracking-widest">
+            <Link href="/project" className="bg-[#171A18] text-[#F5F2EB] px-4 py-2 text-xs tracking-widest">
               DISCUSS YOUR PROJECT
             </Link>
           </nav>
@@ -60,7 +60,7 @@ export default function ArrowXSitePage() {
             <a href="#expertise" onClick={() => setOpen(false)} className="block">Expertise</a>
             <a href="#projects" onClick={() => setOpen(false)} className="block">Projects</a>
             <a href="#intelligence" onClick={() => setOpen(false)} className="block">Intelligence</a>
-            <Link href="/discuss-your-project" className="block bg-[#171A18] text-[#F5F2EB] text-center py-2 text-xs tracking-widest">
+            <Link href="/project" className="block bg-[#171A18] text-[#F5F2EB] text-center py-2 text-xs tracking-widest">
               DISCUSS YOUR PROJECT
             </Link>
           </div>
@@ -80,7 +80,7 @@ export default function ArrowXSitePage() {
           Extraordinary architecture. Intelligent development. Meaningful experiences.
         </p>
         <div className="flex flex-wrap gap-4">
-          <Link href="/discuss-your-project" className="bg-[#171A18] text-[#F5F2EB] px-6 py-3 text-sm tracking-widest">
+          <Link href="/project" className="bg-[#171A18] text-[#F5F2EB] px-6 py-3 text-sm tracking-widest">
             DISCUSS YOUR PROJECT
           </Link>
           <a href="#projects" className="border border-[#171A18] px-6 py-3 text-sm tracking-widest">
@@ -204,7 +204,7 @@ export default function ArrowXSitePage() {
             "I am developing a hotel or resort.",
             "I am a developer or investor.",
           ].map((c) => (
-            <Link key={c} href="/discuss-your-project" className="border border-[#171A18]/20 p-6 hover:border-[#C5A47B] transition block">
+            <Link key={c} href="/project" className="border border-[#171A18]/20 p-6 hover:border-[#C5A47B] transition block">
               <p className="font-serif text-lg">{c}</p>
             </Link>
           ))}
@@ -215,7 +215,7 @@ export default function ArrowXSitePage() {
       <section className="py-24 px-4 bg-[#202923] text-[#F5F2EB] text-center">
         <h2 className="font-serif text-3xl md:text-5xl mb-4">LET'S CREATE SOMETHING EXTRAORDINARY.</h2>
         <p className="text-[#F5F2EB]/70 mb-8">A home. A destination. An extraordinary opportunity.</p>
-        <Link href="/discuss-your-project" className="inline-block bg-[#C5A47B] text-[#171A18] px-8 py-3 text-sm tracking-widest font-medium">
+        <Link href="/project" className="inline-block bg-[#C5A47B] text-[#171A18] px-8 py-3 text-sm tracking-widest font-medium">
           DISCUSS YOUR PROJECT
         </Link>
       </section>
@@ -237,7 +237,7 @@ export default function ArrowXSitePage() {
           </div>
           <div>
             <p className="text-[#F5F2EB] mb-2">Contact</p>
-            <Link href="/discuss-your-project" className="hover:text-[#C5A47B]">Discuss Your Project</Link>
+            <Link href="/project" className="hover:text-[#C5A47B]">Discuss Your Project</Link>
             <p className="mt-4 text-xs">© {new Date().getFullYear()} ArrowX. All rights reserved.</p>
           </div>
         </div>
