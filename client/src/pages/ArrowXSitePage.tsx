@@ -160,11 +160,11 @@ export default function ArrowXSitePage() {
         <h2 className="font-serif text-3xl md:text-4xl mb-12">ARCHITECTURE WITH A POINT OF VIEW.</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {[
-            { n: "Himalayan Heights", l: "Ramgarh", s: "Residential", img: "/arrowx-hill-home.jpg" },
-            { n: "Evaya", l: "Kasauli", s: "Retreat", img: "/project-evaya.jpg" },
-            { n: "Satara Destination", l: "Maharashtra", s: "Development", img: "/project-satara.jpg" },
+            { n: "Himalayan Heights", l: "Ramgarh", s: "Residential", img: "/arrowx-hill-home.jpg", href: "/architecture/economics-of-building-on-sloping-land" },
+            { n: "Evaya", l: "Kasauli", s: "Retreat", img: "/project-evaya.jpg", href: "/architecture/steel-versus-rcc-in-hill-construction" },
+            { n: "Satara Destination", l: "Maharashtra", s: "Development", img: "/project-satara.jpg", href: "/satara-survey" },
           ].map((p) => (
-            <div key={p.n} className="group">
+            <Link key={p.n} href={p.href} className="group block">
               <div className="aspect-[3/2] mb-4 relative overflow-hidden rounded-sm">
                 <img
                   src={p.img}
@@ -174,9 +174,9 @@ export default function ArrowXSitePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 <span className="absolute bottom-3 left-4 text-[#C5A47B] text-xs tracking-widest">{p.s.toUpperCase()}</span>
               </div>
-              <h3 className="font-serif text-xl">{p.n}</h3>
+              <h3 className="font-serif text-xl group-hover:text-[#C5A47B] transition">{p.n}</h3>
               <p className="text-sm text-[#535952]">{p.l}</p>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
@@ -191,14 +191,14 @@ export default function ArrowXSitePage() {
           </p>
           <div className="grid md:grid-cols-2 gap-4 text-sm">
             {[
-              "The economics of building on sloping land.",
-              "Steel versus RCC in hill construction.",
-              "What can you develop on three acres?",
-              "What makes a resort commercially viable?",
-            ].map((t) => (
-              <div key={t} className="border border-[#171A18]/15 p-4 hover:bg-[#202923] hover:text-[#F5F2EB] transition cursor-pointer">
-                {t}
-              </div>
+              { t: "The economics of building on sloping land.", href: "/architecture/economics-of-building-on-sloping-land" },
+              { t: "Steel versus RCC in hill construction.", href: "/architecture/steel-versus-rcc-in-hill-construction" },
+              { t: "What can you develop on three acres?", href: "/architecture/what-can-you-develop-on-three-acres" },
+              { t: "What makes a resort commercially viable?", href: "/architecture/what-can-you-develop-on-three-acres" },
+            ].map((item) => (
+              <Link key={item.t} href={item.href} className="border border-[#171A18]/15 p-4 hover:bg-[#202923] hover:text-[#F5F2EB] transition block">
+                {item.t}
+              </Link>
             ))}
           </div>
         </div>
