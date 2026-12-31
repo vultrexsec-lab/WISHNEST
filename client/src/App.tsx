@@ -38,6 +38,9 @@ import ArrowXSitePage from "@/pages/ArrowXSitePage";
 import ArticleSlopingLand from "@/pages/ArticleSlopingLand";
 import ArticleSteelRcc from "@/pages/ArticleSteelRcc";
 import ArticleThreeAcres from "@/pages/ArticleThreeAcres";
+import ProjectHimalayanHeights from "@/pages/ProjectHimalayanHeights";
+import ProjectEvaya from "@/pages/ProjectEvaya";
+import ProjectSatara from "@/pages/ProjectSatara";
 import { RequestCallPage } from "@/pages/RequestCallPage";
 import { SubmitProjectPage } from "@/pages/SubmitProjectPage";
 import { EditorialStandardsPage } from "@/pages/EditorialStandardsPage";
@@ -142,6 +145,9 @@ function Router() {
         <Route path="/architecture/economics-of-building-on-sloping-land" component={ArticleSlopingLand} />
         <Route path="/architecture/steel-versus-rcc-in-hill-construction" component={ArticleSteelRcc} />
         <Route path="/architecture/what-can-you-develop-on-three-acres" component={ArticleThreeAcres} />
+        <Route path="/architecture/projects/himalayan-heights" component={ProjectHimalayanHeights} />
+        <Route path="/architecture/projects/evaya" component={ProjectEvaya} />
+        <Route path="/architecture/projects/satara" component={ProjectSatara} />
         <Route path="/satara-survey" component={SataraSurveyPage} />
         <Route path="/advisory/design-value/privacy" component={ArrowXDesignValuePrivacyPage} />
         <Route path="/advisory/design-packages" component={DesignPackagesPage} />

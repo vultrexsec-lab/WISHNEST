@@ -160,9 +160,9 @@ export default function ArrowXSitePage() {
         <h2 className="font-serif text-3xl md:text-4xl mb-12">ARCHITECTURE WITH A POINT OF VIEW.</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {[
-            { n: "Himalayan Heights", l: "Ramgarh", s: "Residential", img: "/arrowx-hill-home.jpg", href: "/architecture/economics-of-building-on-sloping-land" },
-            { n: "Evaya", l: "Kasauli", s: "Retreat", img: "/project-evaya.jpg", href: "/architecture/steel-versus-rcc-in-hill-construction" },
-            { n: "Satara Destination", l: "Maharashtra", s: "Development", img: "/project-satara.jpg", href: "/satara-survey" },
+            { n: "Himalayan Heights", l: "Ramgarh", s: "Residential", img: "/arrowx-hill-home.jpg", href: "/architecture/projects/himalayan-heights" },
+            { n: "Evaya", l: "Kasauli", s: "Retreat", img: "/project-evaya.jpg", href: "/architecture/projects/evaya" },
+            { n: "Satara Destination", l: "Maharashtra", s: "Development", img: "/project-satara.jpg", href: "/architecture/projects/satara" },
           ].map((p) => (
             <Link key={p.n} href={p.href} className="group block">
               <div className="aspect-[3/2] mb-4 relative overflow-hidden rounded-sm">
